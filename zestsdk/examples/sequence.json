@@ -1,0 +1,54 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "publisherId": "zestlab",
+    "pluginId": "sequence",
+    "version": "1.0.0",
+    "name": "三场序列",
+    "summary": "追加三个可编辑场景，预留声画位置，每一场都有导演确认。",
+    "extensionPoint": "score.arrangement",
+    "requiredCapabilities": [
+      "arrangement.propose"
+    ],
+    "hostApiRange": [
+      "1.0.0",
+      "2.0.0"
+    ],
+    "dependencies": {},
+    "offlinePolicy": "edit-only",
+    "license": "Apache-2.0"
+  },
+  "recipe": {
+    "scenes": [
+      {
+        "title": "启程",
+        "cue": "确认启程",
+        "slots": [
+          {
+            "kind": "video",
+            "durationMs": 3600
+          },
+          {
+            "kind": "audio",
+            "durationMs": 3600
+          }
+        ]
+      },
+      {
+        "title": "灯塔",
+        "cue": "确认入港",
+        "slots": [
+          {
+            "kind": "image",
+            "durationMs": 5000
+          }
+        ]
+      },
+      {
+        "title": "回声",
+        "cue": "确认落幕",
+        "slots": []
+      }
+    ]
+  }
+}

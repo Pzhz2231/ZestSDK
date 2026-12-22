@@ -1,0 +1,32 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "publisherId": "zestlab",
+    "pluginId": "echo",
+    "version": "1.0.0",
+    "name": "分组回声",
+    "summary": "按公开投票选项分组，以彩色圆环回应每组的选择数。",
+    "extensionPoint": "interaction.aggregate",
+    "requiredCapabilities": [
+      "aggregate.read",
+      "visual.propose"
+    ],
+    "hostApiRange": [
+      "1.0.0",
+      "2.0.0"
+    ],
+    "dependencies": {},
+    "offlinePolicy": "required",
+    "license": "Apache-2.0"
+  },
+  "recipe": {
+    "style": "rings",
+    "colors": [
+      "#7CEBD2",
+      "#FF9770",
+      "#BCABFF",
+      "#F7D571"
+    ],
+    "showValues": true
+  }
+}

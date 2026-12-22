@@ -1,0 +1,40 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "publisherId": "zestlab",
+    "pluginId": "inspect",
+    "version": "1.0.0",
+    "name": "场次依赖检查",
+    "summary": "检查当前场的缺件、静音轨和人工等待。",
+    "extensionPoint": "agent.dependencies",
+    "requiredCapabilities": [
+      "dependency.status.read"
+    ],
+    "hostApiRange": [
+      "1.0.0",
+      "2.0.0"
+    ],
+    "dependencies": {},
+    "offlinePolicy": "edit-only",
+    "license": "Apache-2.0"
+  },
+  "recipe": {
+    "rules": [
+      {
+        "metric": "missing",
+        "atLeast": 1,
+        "label": "检查待绑定素材"
+      },
+      {
+        "metric": "silent",
+        "atLeast": 1,
+        "label": "检查静音轨道"
+      },
+      {
+        "metric": "unattended",
+        "atLeast": 1,
+        "label": "本场未设置导演确认"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+*.zplug
+*.preview.html
+*.egg-info/
+.DS_Store

@@ -1,0 +1,30 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "publisherId": "zestlab",
+    "pluginId": "caption",
+    "version": "1.0.0",
+    "name": "字幕版式",
+    "summary": "以两侧折角和半透明底色呈现创作者明确指定的字幕。",
+    "extensionPoint": "visual.caption",
+    "requiredCapabilities": [
+      "caption.read",
+      "layout.propose"
+    ],
+    "hostApiRange": [
+      "1.0.0",
+      "2.0.0"
+    ],
+    "dependencies": {},
+    "offlinePolicy": "required",
+    "license": "Apache-2.0"
+  },
+  "recipe": {
+    "style": "frame",
+    "position": "bottom",
+    "size": 46,
+    "ink": "#FFF9E9",
+    "accent": "#F9BF62",
+    "backdrop": "#121526"
+  }
+}
