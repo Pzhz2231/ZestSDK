@@ -9,8 +9,7 @@
     <a href="#quickstart">Quick start</a> ·
     <a href="#examples">Examples</a> ·
     <a href="docs/modules.en.md">API</a> ·
-    <a href="CONTRIBUTING.md">Contribute</a> ·
-    <a href="https://github.com/Pzhz2231/ZestSDK/issues">Issues</a>
+    <a href="#starlight">Starlight</a>
   </p>
   <p><a href="README.md">简体中文</a> &nbsp;·&nbsp; English</p>
 </div>
@@ -116,9 +115,18 @@ python3 -m zestsdk lock tide.zplug
 
 </details>
 
-## Contribute
+<a name="starlight"></a>
+## ZestLab Starlight · 星光计划
 
-Read the [contribution guide](CONTRIBUTING.md) to suggest a change, submit an example, or [report an issue](https://github.com/Pzhz2231/ZestSDK/issues/new). Use synthetic examples only. Keep project files, credentials, and audience information private.
+[![Contribute to ZestSDK](docs/brand/starlight.svg)](CONTRIBUTING.md)
+
+**What plugin would you use at your next show?** Turn a problem you encounter in rehearsal into a tool others can reuse.
+
+- **Have an idea?** [Open an issue](https://github.com/Pzhz2231/ZestSDK/issues/new) and describe who needs the tool, what gets in the way, and what a good result looks like.
+- **Ready to build?** [Start with a blank file](docs/modules.en.md) or [explore how plugins work together](examples/workshop.py).
+- **Have a working example?** Read the [contribution guide](CONTRIBUTING.md) and open a pull request with a synthetic example and preview command.
+
+This repository and its discussions are public. Keep real projects, credentials, and audience data private.
 
 ## License
 

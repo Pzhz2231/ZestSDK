@@ -9,8 +9,7 @@
     <a href="#quickstart">快速开始</a> ·
     <a href="#examples">示例库</a> ·
     <a href="docs/modules.md">接口文档</a> ·
-    <a href="CONTRIBUTING.md">贡献</a> ·
-    <a href="https://github.com/Pzhz2231/ZestSDK/issues">反馈</a>
+    <a href="#starlight">星光计划</a>
   </p>
   <p>简体中文 &nbsp;·&nbsp; <a href="README.en.md">English</a></p>
 </div>
@@ -118,9 +117,18 @@ python3 -m zestsdk lock tide.zplug
 
 </details>
 
-## 一起完善 ZestSDK
+<a name="starlight"></a>
+## ZestLab 星光计划
 
-欢迎贡献能解决实际演出问题的示例和改进。请先读[贡献指南](CONTRIBUTING.md)，再用合成数据[提交问题](https://github.com/Pzhz2231/ZestSDK/issues/new)或发起 Pull Request。请勿上传真实工程、观众数据或密钥。
+[![星光计划 · 参与 ZestSDK 开源共创](docs/brand/starlight.svg)](CONTRIBUTING.md)
+
+**你想在下一场演出里用到什么插件？** 欢迎把一次排练里反复遇到的问题，做成其他创作者也能复用的工具。
+
+- **有个想法**　[在 Issue 描述场景](https://github.com/Pzhz2231/ZestSDK/issues/new)，说说谁在操作、遇到了什么困难、希望看到什么结果。
+- **想动手做**　[从空文件写第一个插件](docs/modules.md)，或[试试跨插件协作](examples/workshop.py)。
+- **已经做出来了**　按[贡献指南](CONTRIBUTING.md)提交 Pull Request，附最小合成样例和预览命令。
+
+仓库和讨论区公开可见。请勿上传真实工程、观众数据或密钥。
 
 ## 许可
 

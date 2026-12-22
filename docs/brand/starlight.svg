@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="154" viewBox="0 0 1200 154" role="img" aria-label="ZestLab · 星光计划">
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".13">
+      <stop stop-color="#030b1d"/><stop offset=".42" stop-color="#0b2458"/><stop offset=".8" stop-color="#0957cf"/><stop offset="1" stop-color="#07162f"/>
+    </linearGradient>
+    <radialGradient id="spot">
+      <stop stop-color="#eefeff"/><stop offset=".15" stop-color="#6ae9ff"/><stop offset=".6" stop-color="#1493ff" stop-opacity=".65"/><stop offset="1" stop-color="#095adc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#b2efff" stop-opacity=".43"/><stop offset="1" stop-color="#1466e5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#cbebff"/><stop offset=".38" stop-color="#fff"/><stop offset=".74" stop-color="#98c2f9"/><stop offset="1" stop-color="#f6ffff"/>
+    </linearGradient>
+    <clipPath id="bounds"><rect width="1200" height="154" rx="17"/></clipPath>
+    <path id="star" d="M0 -65 C7 -13 11 -9 53 0 C11 9 7 13 0 65 C-7 13 -11 9 -53 0 C-11 -9 -7 -13 0 -65Z"/>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="1200" height="154" fill="url(#sky)"/>
+    <path fill="url(#beam)" d="M664 -4 L794 170 H982 L684 -4Z M1140 -10 L891 147 H1067 L1156 -10Z"/>
+    <path fill="url(#beam)" opacity=".65" d="M801 -8 L854 166 H972 L813 -8Z M1012 -12 L920 166 H1015 L1021 -12Z"/>
+    <ellipse cx="913" cy="150" rx="428" ry="41" fill="url(#spot)" opacity=".8"/>
+    <ellipse cx="913" cy="67" rx="186" ry="95" fill="url(#spot)" opacity=".48"/>
+    <g fill="none" stroke="#88d8ff">
+      <ellipse cx="912" cy="150" rx="172" ry="16" opacity=".7"/>
+      <ellipse cx="912" cy="155" rx="241" ry="25" opacity=".35"/>
+      <path d="M430 170 C838 149 925 58 1220 16" opacity=".23"/>
+      <path d="M534 161 C849 138 1031 -11 1255 11" opacity=".34"/>
+    </g>
+    <g fill="url(#silver)">
+      <use href="#star" transform="translate(914 68) scale(.9)"/>
+      <use href="#star" transform="translate(973 39) scale(.24)"/>
+      <use href="#star" transform="translate(844 95) scale(.18)"/>
+      <use href="#star" transform="translate(739 44) scale(.12)"/>
+      <use href="#star" transform="translate(1098 98) scale(.15)"/>
+      <use href="#star" transform="translate(616 100) scale(.09)"/>
+    </g>
+    <path d="M914 9 L914 68 L866 68 Q905 64 914 9 M914 127 V68 H962 Q922 72 914 127" fill="white" opacity=".85"/>
+    <g font-family="Inter,Arial,sans-serif">
+      <text x="52" y="49" font-size="18" font-weight="700" letter-spacing="3" fill="#8ac8ff">ZESTLAB</text>
+      <text x="48" y="114" font-size="60" font-weight="bold" letter-spacing="-3" fill="#f3f9ff">Starlight</text>
+      <text x="326" y="110" font-family="PingFang SC,Microsoft Yahei,Noto Sans CJK SC,sans-serif" font-size="40" font-weight="bold" letter-spacing="4" fill="#ecf7ff">星光计划</text>
+    </g>
+  </g>
+</svg>
