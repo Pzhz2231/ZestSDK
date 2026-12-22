@@ -7,6 +7,7 @@ from importlib.resources import files
 from pathlib import Path
 from .contract import MAX_BYTES, Invalid, build, canonical, parse, resolve, validate, verify
 from .scaffold import catalog, scaffold
+from .revisions import compare, revise
 from .kit import MAX_KIT_BYTES, make_kit, parse_kit, report
 
 EXAMPLES = ("caption", "echo", "inspect", "sequence")
@@ -73,6 +74,26 @@ def print_kit(kit, as_json):
             print("   ->", dep, "[" + ", ".join(bounds) + ")")
 
 
+def print_changes(report):
+    def short(value):
+        text = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+        return text if len(text) <= 78 else text[:75] + "..."
+
+    print(report["id"], report["before"], "→", report["after"], report["direction"])
+    for row in report["changes"]:
+        print(" ", row["action"], row["area"], row["key"])
+        if row["action"] != "added":
+            print("    -", short(row["before"]))
+        if row["action"] != "removed":
+            print("    +", short(row["after"]))
+    for row in report["checks"]:
+        print(row["id"])
+        for step in ("before", "after"):
+            item = row[step]
+            print(" ", step, "OK" if item["ok"] else " · ".join(item[k] for k in ("code", "field", "reason")))
+    print("Local declarations only. Recheck project locks, settings and output separately.")
+
+
 def list_api(api):
     print("ZestSDK · API", api["host"])
     for target, info in api["entries"].items():
@@ -114,6 +135,16 @@ def main():
             parser.add_argument("--with", dest="deps", type=Path, action="append", default=[], help="Local dependency package")
         if name != "check":
             parser.add_argument("output", type=Path)
+    revision = sub.add_parser("revise", help="Start a new version of your own plugin")
+    revision.add_argument("input", type=Path)
+    revision.add_argument("output", type=Path)
+    revision.add_argument("--version", required=True)
+    diff = sub.add_parser("diff", help="Compare versions and compile local consumers before and after")
+    diff.add_argument("before", type=Path)
+    diff.add_argument("after", type=Path)
+    diff.add_argument("--with", dest="packages", action="append", type=Path, default=[])
+    diff.add_argument("--json", action="store_true")
+    diff.add_argument("--strict", action="store_true", help="Exit 2 unless moving forward with both graphs resolved")
     lock = sub.add_parser("lock", help="Check the complete local dependency graph")
     lock.add_argument("packages", nargs="+", type=Path)
     kit = sub.add_parser("kit", help="Pack public .zplug files with exact, local dependencies")
@@ -130,7 +161,20 @@ def main():
     extract.add_argument("--plugin", help="Required for multiple root plugins")
     args = cli.parse_args()
     try:
-        if args.command == "kit":
+        if args.command == "revise":
+            draft = revise(source(args.input), args.version)
+            output = (json.dumps(draft, ensure_ascii=False, indent=2) + "\n").encode()
+            write(args.output, output if len(output) <= MAX_BYTES else canonical(draft) + b"\n")
+        elif args.command == "diff":
+            changes = compare(build(source(args.before)), build(source(args.after)), inventory(args.packages))
+            if args.json:
+                print(json.dumps(changes, ensure_ascii=False, indent=2))
+            else:
+                print_changes(changes)
+            if args.strict and (changes["direction"] != "upgrade" or
+                                any(not row["before"]["ok"] or not row["after"]["ok"] for row in changes["checks"])):
+                return 2
+        elif args.command == "kit":
             if args.output.suffix.lower() != ".zkit":
                 cli.error("Choose an output file ending in .zkit")
             roots = inventory(args.roots, allow_kit=False)

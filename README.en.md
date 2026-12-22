@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.5.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.6.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>Build plugins for ZestLab, the interactive show authoring workstation.</strong></p>
@@ -77,6 +77,8 @@ python3 -m zestsdk kit band.zkit setlist.zplug --with tempo.zplug
 python3 -m zestsdk inspect band.zkit
 python3 -m zestsdk preview band.zkit band.preview.html
 ```
+
+**Updating a plugin?** [Start from your last package](docs/revisions.en.md) and use `diff --with` to recompile local consumers, even when the version range stays the same.
 
 [Offline handoff, updates and rollback](docs/kits.en.md) · [Ask an assistant to prepare a kit](docs/kits.en.md#assistant)
 

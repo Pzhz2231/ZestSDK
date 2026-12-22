@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.5.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.6.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>为 ZestLab 开发互动演出插件</strong></p>
@@ -79,6 +79,8 @@ python3 -m zestsdk kit band.zkit setlist.zplug --with tempo.zplug
 python3 -m zestsdk inspect band.zkit
 python3 -m zestsdk preview band.zkit band.preview.html
 ```
+
+**准备更新？**　[从旧包改出下一版](docs/revisions.md)，用 `diff --with` 看这次修改会影响哪个插件。即使版本范围没变，也会重新检查本地提供的调用方。
 
 [了解组合交接、升级和回退](docs/kits.md)　·　[让助手准备交接包](docs/kits.md#assistant)
 
