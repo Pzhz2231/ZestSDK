@@ -123,6 +123,9 @@ python3 -m zestsdk lock tide.zplug
 
 **[Apply for the ZestLab beta and Starlight program ↗](https://show.zjtalker.cloud/zestlab/starlight/)** · The Chinese form takes about 3–5 minutes. No account required. Choose as many tracks as you like.
 
+> **Starlight rewards**<br>
+> Starlight participants and ZestSDK open-source contributors have a chance to receive **Premium membership** and **exclusive beta compute credits**.
+
 | Track | How to participate |
 | --- | --- |
 | **Early access** · 星光先行 | If invited, try ZestLab early, share feedback, join interviews, or bring a project to explore with the team. |

@@ -2,6 +2,12 @@
 
 [简体中文首页](README.md) · [English overview](README.en.md) · [格式参考](docs/contract.md)
 
+## 星光计划 · Starlight
+
+[星光计划参与者](README.md#starlight)和 ZestSDK 开源贡献者有机会获得 **Premium 会员** 和 **专属内测算力奖励**。[报名参加内测与共创 ↗](https://show.zjtalker.cloud/zestlab/starlight/)
+
+[Starlight participants](README.en.md#starlight) and ZestSDK open-source contributors have a chance to receive **Premium membership** and **exclusive beta compute credits**. [Apply for Starlight ↗](https://show.zjtalker.cloud/zestlab/starlight/)
+
 ## 贡献示例
 
 1. 说明想解决的实际演出问题。可以[从零定义能力](docs/modules.md)、[组合多个插件](examples/workshop.py)，也可以改编[单文件示例](zestsdk/examples)。用自己的 `publisherId`，不要使用内置名称 `zestlab`。

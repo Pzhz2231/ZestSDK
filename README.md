@@ -125,6 +125,9 @@ python3 -m zestsdk lock tide.zplug
 
 **[申请 ZestLab 内测与共创 ↗](https://show.zjtalker.cloud/zestlab/starlight/)**　约 3–5 分钟，无需注册，可多选参与方向。
 
+> **星光计划 · 参与奖励**<br>
+> 星光计划参与者和 ZestSDK 开源贡献者有机会获得 **Premium 会员** 和 **专属内测算力奖励**。
+
 | 参与方向 | 你可以做什么 |
 | --- | --- |
 | **星光先行** | 获邀后提前试用 ZestLab，带着演出需求参与反馈、访谈或项目共创。 |
