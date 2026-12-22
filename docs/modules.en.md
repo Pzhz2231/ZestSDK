@@ -43,6 +43,29 @@ python3 -m zestsdk preview aurora.zplug aurora.preview.html
 
 Omit the dependency to see the missing package diagnostic. Repeat `--with` for additional packages. `check` validates a single package. `lock` links all dependencies and checks type signatures.
 
+<a name="discovery"></a>
+## Discover APIs and generate a consumer
+
+Run `python3 -m zestsdk catalog` for host ports, input types, output views and required grants. Supply local provider packages and their dependencies to include developer-defined functions and slots. Each uses a qualified `publisher/plugin#name`.
+
+```bash
+python3 -m zestsdk catalog tempo.zplug --json
+python3 -m zestsdk new demo/report report.json --using "workshop/tempo#timing" --with tempo.zplug
+python3 -m zestsdk preview report.json report.preview.html --with tempo.zplug
+python3 -m zestsdk pack report.json report.zplug
+python3 -m zestsdk lock report.zplug tempo.zplug
+```
+
+- A function generates typed inputs in a standalone tool. Argument order follows the provider. The same function can also be called in other features.
+- A slot keeps the consumer within its declared scope. Here `via` exposes `$slot.seconds` and `$slot.todo`. Edit the output and layout as needed.
+- To start from a host surface alone, use `python3 -m zestsdk new demo/first first.json --using studio.panel`. You can add functions, slots and multiple contributions to the same file.
+- Generated references start with a narrow range such as `[1.0.0, 1.0.1)`. Widen it only after checking compatibility. Supply redistributable dependencies separately. The grants in `catalog --json` apply to the generated consumer. Check `lock` for each dependency's grants and digest.
+- A new plugin starts as `LicenseRef-Private`. Review licenses before sharing. The host still requires explicit approval and a show lock for live use.
+
+### Portable CLI
+
+From a trusted checkout, run `python3 bundle.py ZestSDK.pyz`. Copy that file to an offline machine with Python 3.10+ and run `python3 ZestSDK.pyz catalog`. Substitute `python3 ZestSDK.pyz` for `python3 -m zestsdk` in the commands above. The bundle contains only the named toolkit sources, four recipes, preview assets and licensing files. Transfer your own packages and dependencies separately. Build the tool from trusted sources and check the digest after copying.
+
 ## Schema 2
 
 Host API 1.1.0 accepts both [single recipes](contract.en.md) and modules. Modules use the same `zest.plugin/1` envelope with four source fields. You can generate this JSON with any language. Inspect `source` in the workshop packages for complete examples.

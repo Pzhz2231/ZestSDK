@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.2.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.3.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>为 ZestLab 开发互动演出插件</strong></p>
@@ -34,6 +34,18 @@ python3 -m zestsdk preview setlist.zplug setlist.preview.html --with tempo.zplug
 ```
 
 打开 `setlist.preview.html`，修改速度和拍数。想看舞台画面，可运行 `python3 -m zestsdk preview aurora.zplug aurora.preview.html`。
+
+### 让你的插件调用另一个插件
+
+运行上面的示例后，查看拍点插件提供的接口，再从它的函数生成一个属于你的工具。
+
+```bash
+python3 -m zestsdk catalog tempo.zplug
+python3 -m zestsdk new demo/counter counter.json --using "workshop/tempo#beats" --with tempo.zplug
+python3 -m zestsdk preview counter.json counter.preview.html --with tempo.zplug
+```
+
+打开预览，把 `seconds` 设为 48、`bpm` 设为 100，结果应为 **80 拍**。你也可以[定义新接口，或带走单文件开发工具](docs/modules.md#discovery)。
 
 ## 试试单文件字幕插件
 
@@ -148,4 +160,4 @@ GitHub 讨论公开可见。请在报名页填写联系方式，妥善保管私�
 
 本仓库的 SDK、文档和内置示例采用 [Apache-2.0](LICENSE)。ZestLab 主程序另行提供。品牌名称与标志不随此许可授予商标使用权。
 
-`init` 新建的插件默认标为 `LicenseRef-Private`。你可以自行选择作品的许可，分发前请核对所用内容的权利与署名要求。
+`new` 和 `init` 新建的插件默认标为 `LicenseRef-Private`。你可以自行选择作品的许可，分发前请核对所用内容的权利与署名要求。

@@ -45,6 +45,29 @@ python3 -m zestsdk preview aurora.zplug aurora.preview.html
 
 省略 `--with tempo.zplug`，助手预览会说明缺少哪个依赖。如果有多个依赖，为每一个重复 `--with`。SDK 不自动补件。`check` 校验单包，`lock` 关联依赖后再检查接口与参数类型。请以独立来源核对发布者和包摘要。
 
+<a name="discovery"></a>
+## 发现接口，生成新插件
+
+运行 `python3 -m zestsdk catalog` 可查看宿主入口、输入类型、输出形式和本插件需要的权限。把提供接口的本地文件及其依赖一起传入，还能查看作者自定义的纯函数和接口。每个接口用 `发布者/插件#名称` 唯一标识。
+
+```bash
+python3 -m zestsdk catalog tempo.zplug --json
+python3 -m zestsdk new demo/report report.json --using "workshop/tempo#timing" --with tempo.zplug
+python3 -m zestsdk preview report.json report.preview.html --with tempo.zplug
+python3 -m zestsdk pack report.json report.zplug
+python3 -m zestsdk lock report.zplug tempo.zplug
+```
+
+- 从函数新建时，`new` 按参数类型生成输入框，按提供者声明的顺序调用函数。自定义函数也能在其他入口的表达式中复用。
+- 从接口新建时，`via` 限定可读数据。例如上面的工具读取 `$slot.seconds` 与 `$slot.todo`。输出和排版可以继续修改。
+- 直接运行 `python3 -m zestsdk new demo/first first.json --using studio.panel` 可从宿主入口起步，无需已有插件。一个插件可以同时提供函数、接口和多项功能。
+- 开发工具仅引用所选提供包，默认生成窄版本范围。例如 `[1.0.0, 1.0.1)` 只接受 1.0.0。检查完兼容性后可自行调整。交接时要单独提供合法可分发的依赖。`catalog --json` 中的 `grants` 是生成的调用方权限，`lock` 另列每个依赖的权限与摘要。
+- 对新建文件，`LicenseRef-Private` 是默认值。请在对外分发前核对所有参与者的许可。构建成功不会代替用户授权、演出锁定或现场检查。
+
+### 带到离线机器
+
+在可信检出根目录运行 `python3 bundle.py ZestSDK.pyz`。复制这一份文件，在另一台已准备 Python 3.10+ 的机器上用 `python3 ZestSDK.pyz catalog` 运行。上文各命令中的 `python3 -m zestsdk` 都可以换成 `python3 ZestSDK.pyz`。工具只打包指定源码、四个配方、预览资源及许可文件。自己的项目、工作坊生成的插件和依赖请另行保管。仅使用来自可信源码的工具，包摘要用于核对内容。
+
 ## 模块格式
 
 宿主 API 自 `1.1.0` 起同时支持[单一配方](contract.md)和模块。模块使用 `schemaVersion: 2`，包封装仍是 `zest.plugin/1`。其他语言可直接检查示例包的 `source` 字段，自行生成同样的 JSON。

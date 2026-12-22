@@ -4,6 +4,7 @@ from .contract import HOST, FORMAT, Invalid, build, canonical, parse, resolve, v
 
 from .author import Plugin
 from .modules import tools
+from .scaffold import catalog, scaffold
 
-__all__ = ["Plugin", "tools", "HOST", "FORMAT", "Invalid", "build", "canonical", "parse", "resolve", "validate", "verify"]
-__version__ = "0.2.0"
+__all__ = ["Plugin", "tools", "catalog", "scaffold", "HOST", "FORMAT", "Invalid", "build", "canonical", "parse", "resolve", "validate", "verify"]
+__version__ = "0.3.0"

@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.2.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.3.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>Build plugins for ZestLab, the interactive show authoring workstation.</strong></p>
@@ -32,6 +32,18 @@ python3 -m zestsdk preview setlist.zplug setlist.preview.html --with tempo.zplug
 ```
 
 Open `setlist.preview.html` and try a new tempo. Run `python3 -m zestsdk preview aurora.zplug aurora.preview.html` to try the visuals.
+
+### Call a function from another plugin
+
+After building the workshop, list the interfaces in the tempo package and generate your own tool from its signature.
+
+```bash
+python3 -m zestsdk catalog tempo.zplug
+python3 -m zestsdk new demo/counter counter.json --using "workshop/tempo#beats" --with tempo.zplug
+python3 -m zestsdk preview counter.json counter.preview.html --with tempo.zplug
+```
+
+Open the preview and set `seconds` to 48 and `bpm` to 100. You should see **80 beats**. You can [define your own interfaces or build the portable CLI](docs/modules.en.md#discovery).
 
 ## Build a single-file caption plugin
 
@@ -146,4 +158,4 @@ Discussions are public. Enter contact details only on the application page. Keep
 
 The SDK, documentation, and bundled examples in this repository use the [Apache License 2.0](LICENSE). ZestLab application software is distributed separately. No trademark rights to the brand or logo are granted.
 
-New plugins created by `init` start with `LicenseRef-Private`. Choose a suitable license for your own work and check attribution requirements before sharing.
+New plugins created by `new` and `init` start with `LicenseRef-Private`. Choose a suitable license for your own work and check attribution requirements before sharing.
