@@ -9,7 +9,8 @@
     <a href="#quickstart">Quick start</a> ·
     <a href="#examples">Examples</a> ·
     <a href="docs/modules.en.md">API</a> ·
-    <a href="#starlight">Starlight</a>
+    <a href="#starlight">Starlight</a> ·
+    <strong><a href="https://show.zjtalker.cloud/zestlab/starlight/">Apply for beta ↗</a></strong>
   </p>
   <p><a href="README.md">简体中文</a> &nbsp;·&nbsp; English</p>
 </div>
@@ -118,15 +119,25 @@ python3 -m zestsdk lock tide.zplug
 <a name="starlight"></a>
 ## ZestLab Starlight · 星光计划
 
-[![Contribute to ZestSDK](docs/brand/starlight.svg)](CONTRIBUTING.md)
+[![Starlight · Call for developers and creators](docs/brand/starlight.svg)](https://show.zjtalker.cloud/zestlab/starlight/)
 
-**What plugin would you use at your next show?** Turn a problem you encounter in rehearsal into a tool others can reuse.
+**[Apply for the ZestLab beta and Starlight program ↗](https://show.zjtalker.cloud/zestlab/starlight/)** · The Chinese form takes about 3–5 minutes. No account required. Choose as many tracks as you like.
+
+| Track | How to participate |
+| --- | --- |
+| **Early access** · 星光先行 | If invited, try ZestLab early, share feedback, join interviews, or bring a project to explore with the team. |
+| **Extensions** · 星光拓展 | Build plugins, workflows, or templates with the open-source SDK. Local development and previews are available now. |
+| **Open collaboration** · 星光共建 | Contribute code, design, documentation, translations, or test feedback. Follow proposals, reviews, and merges on GitHub. |
+
+The beta is by invitation. The team will contact selected applicants by WeChat or email. Use **我的申请** on the application page to review, update, or withdraw your application.
+
+### Contribute on GitHub
 
 - **Have an idea?** [Open an issue](https://github.com/Pzhz2231/ZestSDK/issues/new) and describe who needs the tool, what gets in the way, and what a good result looks like.
 - **Ready to build?** [Start with a blank file](docs/modules.en.md) or [explore how plugins work together](examples/workshop.py).
 - **Have a working example?** Read the [contribution guide](CONTRIBUTING.md) and open a pull request with a synthetic example and preview command.
 
-This repository and its discussions are public. Keep real projects, credentials, and audience data private.
+Discussions are public. Enter contact details only on the application page. Keep your application lookup code, real projects, credentials, and audience data private.
 
 ## License
 

@@ -9,7 +9,8 @@
     <a href="#quickstart">快速开始</a> ·
     <a href="#examples">示例库</a> ·
     <a href="docs/modules.md">接口文档</a> ·
-    <a href="#starlight">星光计划</a>
+    <a href="#starlight">星光计划</a> ·
+    <strong><a href="https://show.zjtalker.cloud/zestlab/starlight/">报名内测 ↗</a></strong>
   </p>
   <p>简体中文 &nbsp;·&nbsp; <a href="README.en.md">English</a></p>
 </div>
@@ -120,15 +121,25 @@ python3 -m zestsdk lock tide.zplug
 <a name="starlight"></a>
 ## ZestLab 星光计划
 
-[![星光计划 · 参与 ZestSDK 开源共创](docs/brand/starlight.svg)](CONTRIBUTING.md)
+[![星光计划 · 开发者与创作者招募](docs/brand/starlight.svg)](https://show.zjtalker.cloud/zestlab/starlight/)
 
-**你想在下一场演出里用到什么插件？** 欢迎把一次排练里反复遇到的问题，做成其他创作者也能复用的工具。
+**[申请 ZestLab 内测与共创 ↗](https://show.zjtalker.cloud/zestlab/starlight/)**　约 3–5 分钟，无需注册，可多选参与方向。
+
+| 参与方向 | 你可以做什么 |
+| --- | --- |
+| **星光先行** | 获邀后提前试用 ZestLab，带着演出需求参与反馈、访谈或项目共创。 |
+| **星光拓展** | 用开源 SDK 开发插件、工作流或模板。本地开发和预览现在就能开始。 |
+| **星光共建** | 贡献代码、设计、文档、翻译或测试反馈。在 GitHub 上可以跟进提案、评审和合并记录。 |
+
+内测采用邀请制。入选后，团队会通过报名时填写的微信或邮箱联系你。你可以在报名页的「我的申请」中查看、修改或撤回申请。
+
+### 参与开源贡献
 
 - **有个想法**　[在 Issue 描述场景](https://github.com/Pzhz2231/ZestSDK/issues/new)，说说谁在操作、遇到了什么困难、希望看到什么结果。
 - **想动手做**　[从空文件写第一个插件](docs/modules.md)，或[试试跨插件协作](examples/workshop.py)。
 - **已经做出来了**　按[贡献指南](CONTRIBUTING.md)提交 Pull Request，附最小合成样例和预览命令。
 
-仓库和讨论区公开可见。请勿上传真实工程、观众数据或密钥。
+GitHub 讨论公开可见。请在报名页填写联系方式，妥善保管私人查询码。请勿上传真实工程、观众数据或密钥。
 
 ## 许可
 
