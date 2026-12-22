@@ -1,0 +1,6 @@
+interface:
+  display_name: "ZestLab Plugin Builder"
+  short_description: "Build a custom plugin and verify it with ZestSDK"
+  default_prompt: "Use $zest-plugin to build a custom ZestLab plugin in this checkout and report what you verified."
+policy:
+  allow_implicit_invocation: false

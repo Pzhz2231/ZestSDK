@@ -1,0 +1,51 @@
+{
+  "manifest": {
+    "schemaVersion": 2,
+    "publisherId": "demo",
+    "pluginId": "rehearsal",
+    "version": "0.1.0",
+    "name": "走台时间预算",
+    "summary": "计算排练和换场的总用时，只在两遍之间安排间隔。",
+    "license": "Apache-2.0",
+    "hostApiRange": ["1.1.0", "2.0.0"],
+    "offlinePolicy": "edit-only",
+    "dependencies": {},
+    "requiredCapabilities": ["panel.show"]
+  },
+  "provides": {
+    "minutes": {
+      "args": [
+        {"id": "passes", "type": "number"},
+        {"id": "duration", "type": "number"},
+        {"id": "gap", "type": "number"}
+      ],
+      "returns": "number",
+      "body": ["+", ["*", "$passes", "$duration"], ["*", ["-", "$passes", 1], "$gap"]]
+    }
+  },
+  "slots": {},
+  "contributes": [
+    {
+      "id": "budget",
+      "title": "走台计算器",
+      "port": "home.tool",
+      "fields": {
+        "passes": {"type": "number", "label": "排练遍数", "min": 1, "max": 30, "default": 3},
+        "duration": {"type": "number", "label": "每遍分钟数", "min": 1, "max": 180, "default": 8},
+        "gap": {"type": "number", "label": "换场分钟数", "min": 0, "max": 60, "default": 2},
+        "limit": {"type": "number", "label": "预算分钟数", "min": 1, "max": 1440, "default": 30}
+      },
+      "body": [
+        {
+          "label": "总用时（分钟）",
+          "value": ["call", "demo/rehearsal#minutes", "$field.passes", "$field.duration", "$field.gap"]
+        },
+        {
+          "label": "超出预算（分钟）",
+          "value": ["max", 0, ["-", ["call", "demo/rehearsal#minutes", "$field.passes", "$field.duration", "$field.gap"], "$field.limit"]],
+          "alert": [">", ["call", "demo/rehearsal#minutes", "$field.passes", "$field.duration", "$field.gap"], "$field.limit"]
+        }
+      ]
+    }
+  ]
+}

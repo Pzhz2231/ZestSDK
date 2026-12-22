@@ -7,6 +7,7 @@
   <p><strong>Build plugins for ZestLab, the interactive show authoring workstation.</strong></p>
   <p>
     <a href="#quickstart">Quick start</a> ·
+    <a href="#ai">Build with AI</a> ·
     <a href="#examples">Examples</a> ·
     <a href="docs/modules.en.md">API</a> ·
     <a href="#starlight">Starlight</a> ·
@@ -16,6 +17,21 @@
 </div>
 
 Design captions, visualize public poll results, propose a sequence of scenes, or check a scene before rehearsal. Each plugin is a JSON document. Create, preview, check, and package it locally with **Python 3.10+** and a browser. No account, API key, or third-party dependency is required.
+
+<a name="ai"></a>
+## Build with an AI assistant
+
+[Codex](docs/ai-development.en.md#codex) · [Claude Code](docs/ai-development.en.md#claude-code) · [WorkBuddy](docs/ai-development.en.md#workbuddy) · [DeepSeek Harness](docs/ai-development.en.md#deepseek-harness)
+
+Open this repository in your assistant and paste this brief.
+
+```text
+Build the rehearsal budget plugin in docs/ai-development.en.md.
+Deliver editable JSON, an offline preview and a .zplug. Verify that three 8-minute
+passes with 2-minute gaps total 28 minutes. Use synthetic data. Do not install or publish.
+```
+
+**[Describe your own plugin →](docs/ai-development.en.md#brief)** · [Try the reference](docs/ai-development.en.md#verify) · [Read the plugin source](examples/rehearsal.json)
 
 <a name="quickstart"></a>
 ## Write your own plugin or try the workshop

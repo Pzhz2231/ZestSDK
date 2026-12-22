@@ -7,6 +7,7 @@
   <p><strong>为 ZestLab 开发互动演出插件</strong></p>
   <p>
     <a href="#quickstart">快速开始</a> ·
+    <a href="#ai">AI 辅助开发</a> ·
     <a href="#examples">示例库</a> ·
     <a href="docs/modules.md">接口文档</a> ·
     <a href="#starlight">星光计划</a> ·
@@ -18,6 +19,21 @@
 **ZestLab** 是一款专业智能演出工作台。用 ZestSDK，你可以为一场演出设计字幕、把观众投票变成可视化反馈，或把常用的编排和检查规则交给其他创作者复用。
 
 插件由一份 JSON 描述。你可以在本机完成创作、预览、校验和打包。只需 Python 3.10+ 和浏览器，无需账号、密钥或第三方依赖。
+
+<a name="ai"></a>
+## 和 AI 一起写插件
+
+[Codex](docs/ai-development.md#codex)　·　[Claude Code](docs/ai-development.md#claude-code)　·　[WorkBuddy](docs/ai-development.md#workbuddy)　·　[DeepSeek Harness](docs/ai-development.md#deepseek-harness)
+
+打开这个仓库，把下面这段话交给你的 AI 助手。
+
+```text
+按 docs/ai-development.md 的「走台时间预算」做一个自定义插件。
+给我可编辑的 JSON、离线预览和 .zplug。用 3 遍排练、每遍 8 分钟、
+两遍之间换场 2 分钟验证，结果应为 28 分钟。只用合成数据，不安装或发布。
+```
+
+**[换成你自己的需求 →](docs/ai-development.md#brief)**　·　[运行参考实现](docs/ai-development.md#verify)　·　[查看插件源码](examples/rehearsal.json)
 
 <a name="quickstart"></a>
 ## 从零开发，或直接预览

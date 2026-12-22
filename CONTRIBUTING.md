@@ -8,6 +8,12 @@
 
 [Starlight participants](README.en.md#starlight) and ZestSDK open-source contributors have a chance to receive **Premium membership** and **exclusive beta compute credits**. [Apply for Starlight ↗](https://show.zjtalker.cloud/zestlab/starlight/)
 
+## 用 AI 助手起步 · Build with AI
+
+使用 Codex、Claude Code、WorkBuddy 或 DeepSeek Harness 的开发者可以先看[中文指南](docs/ai-development.md)或 [English guide](docs/ai-development.en.md)。提交前请亲自核对改动、输入范围、许可和预览结果，注明仍未验证的部分。
+
+Review the diff, input limits, license and preview yourself before submitting. State any checks that still need to be run.
+
 ## 贡献示例
 
 1. 说明想解决的实际演出问题。可以[从零定义能力](docs/modules.md)、[组合多个插件](examples/workshop.py)，也可以改编[单文件示例](zestsdk/examples)。用自己的 `publisherId`，不要使用内置名称 `zestlab`。
