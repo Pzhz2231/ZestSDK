@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ZestSDK · 模块工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 max(20px,4vw);max-width:1440px;background:#070b11;color:#f0f6ff;font:15px/1.6 system-ui,"Noto Sans CJK SC",sans-serif}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{padding:24px 0;color:#9aacbf;border-bottom:1px solid #27303c}
+header strong{font:700 23px/1.1 system-ui;letter-spacing:-1px;color:white}strong i{color:#7ddaff;font-style:normal}
+main{display:grid;grid-template-columns:minmax(245px,29%) 1fr;gap:3vw;padding-block:34px;min-height:480px}
+main>*{min-width:0}h1{font-size:clamp(28px,4vw,50px);margin:25px 0 3px;line-height:1.3;letter-spacing:-.03em}
+h2{font-size:23px;line-height:1.3;margin:0 0 8px}p{color:#b2c1d4;margin:6px 0}
+h1, h2, p, code, li, b{overflow-wrap:anywhere}code,small{font:13px/1.6 monospace;color:#8bcde9}
+section{background:linear-gradient(130deg,#151f30,#0d1420);border-radius:20px;border:1px solid #2b3b52;padding:clamp(16px,3vw,32px)}
+canvas{width:100%;display:block;margin:18px 0;border-radius:12px;background:radial-gradient(ellipse at 67% 68%,#ffcf9c,transparent 12%),linear-gradient(170deg,#111d41,#4257a3 61%,#dfa587 69%,#202b49 69.2%,#101629)}
+button,input{font:inherit;background:#101926;color:inherit;border:1px solid #3d526b;border-radius:10px;padding:9px 13px}
+button{cursor:pointer}button:hover{border-color:#79d6ff}button[aria-pressed=true]{background:#162f49;border-color:#71caf4}
+button:focus-visible,input:focus-visible{outline:2px solid #85e8ff;outline-offset:3px}
+nav{display:grid;gap:7px}nav button{display:grid;text-align:left;gap:3px;min-width:0;overflow-wrap:anywhere}
+#fields{display:flex;gap:10px;flex-wrap:wrap}label{width:max(170px,40%);max-width:100%;display:grid;margin:10px 0;font-size:14px;color:#b6c9dd}
+input{color:white;margin-top:6px;min-width:0}input[type=checkbox]{justify-self:start}input[type=range]{width:100%;padding:0;accent-color:#87daf9}
+#output .row{padding:18px;border-bottom:1px solid #29384c}#output b{font-size:19px}.warn{color:#ffd399}
+footer{border-block:1px solid #27303c;font-size:13px}
+@media(max-width:730px){main{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav small{font-size:11px}}
+</style>
+<header><strong>Zest<i>SDK</i></strong><code id="version"></code></header>
+<h1></h1><p id="desc"></p>
+<main><aside><nav aria-label="插件功能"></nav><div id="fields"></div></aside>
+<section><h2></h2><code id="port"></code><div id="output" aria-live="polite"></div><div id="sample" class="row"></div></section></main>
+<footer><span>离线工作台 · 合成输入 · 不写入工程，不授权演出</span><span>Local developer preview</span></footer>
+<script>
+/*RENDERER*/
+const data=/*SOURCE*/
+const q=s=>document.querySelector(s)
+const {manifest:m,tools,interfaces}=data
+const element=(parent,tag,text='')=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+q('h1').textContent=m.name
+q('#desc').textContent=m.summary
+q('#version').textContent=m.publisherId+'/'+m.pluginId+'  ·  '+m.version
+const box=q('#output'),sample=q('#sample'),nav=q('nav')
+function item(label,val,warn){
+ const row=element(box,'div');row.className='row'
+ element(row,'span',label)
+ const n=element(row,'b',val)
+ if(warn)n.className='warn'
+}
+function show(tool,button){
+ for(const b of nav.children)b.setAttribute('aria-pressed',String(button===b))
+ q('h2').textContent=tool?.title||'提供给其他插件的接口'
+ q('#port').textContent=tool?[tool.port,tool.via].filter(Boolean).join(' · '):'Exports'
+ box.replaceChildren();sample.replaceChildren();q('#fields').replaceChildren()
+ if(!tool){for(const [id,description] of interfaces)item(id,description);return}
+ const get=fieldsFor(q('#fields'),tool,defaults(tool),paint)
+ const state={missing:2,silent:1,empty:1,unattended:0,long:48,clips:6,tracks:4,controls:3,votes:1,
+  position:2,visual:2,music:1,sfx:1,title:'第二场',start:1750,length:5000,gain:80,kind:'video'}
+ let ms=7500,counts=[8,16,4],cleared=false
+ function action(text,fn){element(sample,'button',text).onclick=()=>{fn();paint()}}
+ function paint(){
+  box.replaceChildren()
+  try{
+   if(tool.view==='canvas'){
+    const c=element(box,'canvas');c.width=1280;c.height=720
+    if(!cleared){
+     const ctx=c.getContext('2d')
+     if(tool.port==='program.layer')drawProgram(ctx,tool,get(),ms,15000)
+     else drawVote(ctx,tool,get(),counts)
+    }
+    return
+   }
+   const rows=evaluate(tool,state,get())
+   if(tool.view==='panel'){
+    for(const r of rows)item(r.label,r.value,r.alert)
+    if(!rows.length)element(box,'p','当前样例未触发任何条目。')
+   }else if(tool.view==='text')item('导出行',rows.line)
+   else if(tool.view==='edit')for(const [k,v] of Object.entries(rows))item(k==='gain'?'音量 %':'起点 ms',state[k]+' → '+v)
+   else for(const scene of rows)item(scene.title+' · '+scene.cue,scene.slots.map(x=>x.kind+' '+x.durationMs+' ms').join(' / ')||'无素材占位')
+  }catch(err){box.replaceChildren();element(box,'p',err.message).className='warn'}
+ }
+ if(tool.port==='program.layer'){
+  const slider=element(sample,'input');slider.type='range';slider.min=0;slider.max=15000;slider.value=ms
+  slider.setAttribute('aria-label','预览时间');slider.oninput=()=>{ms=Number(slider.value);paint()}
+ }else if(tool.port==='vote.layer'){
+  action('三组选项',()=>{counts=[8,16,4];cleared=false})
+  action('双组选项',()=>{counts=[19,3];cleared=false})
+ }else if(tool.port!=='home.tool'&&tool.port!=='studio.insert'){
+  action('短场次',()=>Object.assign(state,{missing:0,silent:0,empty:0,long:12,start:1750}))
+  action('长场次',()=>Object.assign(state,{missing:3,silent:2,empty:2,long:132,start:4280}))
+ }
+ if(tool.view==='canvas')action('显示 / 撤下',()=>{cleared=!cleared})
+ paint()
+}
+for(const tool of [...tools,...(interfaces.length?[null]:[])]){
+ const b=element(nav,'button',tool?.title||'开发接口')
+ element(b,'small',tool?.port||'Exports')
+ b.onclick=()=>show(tool,b)
+}
+nav.firstElementChild.click()
+</script>
+</html>

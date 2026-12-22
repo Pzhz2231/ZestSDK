@@ -1,14 +1,14 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.1.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.2.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>为 ZestLab 开发互动演出插件</strong></p>
   <p>
     <a href="#quickstart">快速开始</a> ·
     <a href="#examples">示例库</a> ·
-    <a href="docs/contract.md">接口文档</a> ·
+    <a href="docs/modules.md">接口文档</a> ·
     <a href="CONTRIBUTING.md">贡献</a> ·
     <a href="https://github.com/Pzhz2231/ZestSDK/issues">反馈</a>
   </p>
@@ -20,11 +20,26 @@
 插件由一份 JSON 描述。你可以在本机完成创作、预览、校验和打包。只需 Python 3.10+ 和浏览器，无需账号、密钥或第三方依赖。
 
 <a name="quickstart"></a>
-## 做出第一款字幕插件
+## 从零开发，或直接预览
+
+**[写自己的插件](docs/modules.md)**　用 Python 定义计算、参数和界面，或用任何语言生成 JSON。你还可以发布自己的接口，供其他开发者在插件中调用。
+
+**[试用跨插件示例](examples/workshop.py)**　一个插件提供拍点算法，另一个用它对齐片段、提示超时、导出逐场节拍单。第三个直接用代码绘制舞台进度带和投票图形。
 
 ```bash
 git clone https://github.com/Pzhz2231/ZestSDK.git
 cd ZestSDK
+python3 -m examples.workshop
+python3 -m zestsdk preview setlist.zplug setlist.preview.html --with tempo.zplug
+```
+
+打开 `setlist.preview.html`，修改速度和拍数。想看舞台画面，可运行 `python3 -m zestsdk preview aurora.zplug aurora.preview.html`。
+
+## 试试单文件字幕插件
+
+在同一仓库根目录运行。
+
+```bash
 python3 -m zestsdk init caption tide.json --author demo --id tide
 python3 -m zestsdk preview tide.json tide.preview.html
 ```
@@ -84,7 +99,7 @@ python3 -m zestsdk check tide.zplug
 <details>
 <summary><strong>插件如何接入演出？</strong></summary>
 
-宿主接口为 `1.0.0`。`manifest` 声明身份、版本、能力和依赖，`recipe` 描述效果。你也可以用其他语言生成这两部分。[查看字段、许可与版本规则](docs/contract.md)。
+宿主接口为 `1.1.0`。新插件可以[注册功能、提供自定义接口并组合使用](docs/modules.md)。对于单文件示例，`manifest` 声明身份、版本、能力和依赖，`recipe` 描述效果。你也可以用其他语言生成这两部分。[查看字段、许可与版本规则](docs/contract.md)。
 
 预览使用本地合成输入。字幕只接收创作者指定的文字，分组回声只读取公开计数。场次检查只读，编排建议由创作者确认后才会写入工程。插件包不执行脚本，不能接管演出或代替导演放行。
 

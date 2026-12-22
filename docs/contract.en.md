@@ -14,7 +14,7 @@ Use UTF-8 JSON with exactly two root fields, `manifest` and `recipe`. Do not add
 | `name` and `summary` | 1–44 and 1–160 characters, respectively |
 | `extensionPoint` | Exactly one of the four values below |
 | `requiredCapabilities` | Exactly the corresponding list of capabilities |
-| `hostApiRange` | Two versions. The lower bound is inclusive and the upper bound exclusive. The current host API is `1.0.0`. |
+| `hostApiRange` | Two versions. The lower bound is inclusive and the upper bound exclusive. The current host API is `1.1.0`. |
 | `offlinePolicy` | `required` for a show extension, `edit-only` for an authoring tool |
 | `dependencies` | Full plugin IDs mapped to version pairs, e.g. `{"studio/base":["1.0.0","2.0.0"]}`. Up to 12 direct dependencies, 12 levels, and 64 plugins. Cycles are invalid. |
 | `license` | `Apache-2.0`, `MIT`, `BSD-3-Clause`, `CC0-1.0`, or `LicenseRef-Private`. The developer must confirm redistribution rights separately. |

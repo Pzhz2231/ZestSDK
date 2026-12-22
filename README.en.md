@@ -1,14 +1,14 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.1.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.2.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>Build plugins for ZestLab, the interactive show authoring workstation.</strong></p>
   <p>
     <a href="#quickstart">Quick start</a> ·
     <a href="#examples">Examples</a> ·
-    <a href="docs/contract.en.md">API</a> ·
+    <a href="docs/modules.en.md">API</a> ·
     <a href="CONTRIBUTING.md">Contribute</a> ·
     <a href="https://github.com/Pzhz2231/ZestSDK/issues">Issues</a>
   </p>
@@ -18,11 +18,26 @@
 Design captions, visualize public poll results, propose a sequence of scenes, or check a scene before rehearsal. Each plugin is a JSON document. Create, preview, check, and package it locally with **Python 3.10+** and a browser. No account, API key, or third-party dependency is required.
 
 <a name="quickstart"></a>
-## Build your first caption plugin
+## Write your own plugin or try the workshop
+
+**[Start with a blank file](docs/modules.en.md)** to define your own tools, fields and visual layers. You can also publish functions and extension points for other plugins.
+
+**[Explore three connected plugins](examples/workshop.py)**. One provides a beat calculator. The second uses it to align clips and export cue sheets. The third draws a progress strip and a live poll visualization.
 
 ```bash
 git clone https://github.com/Pzhz2231/ZestSDK.git
 cd ZestSDK
+python3 -m examples.workshop
+python3 -m zestsdk preview setlist.zplug setlist.preview.html --with tempo.zplug
+```
+
+Open `setlist.preview.html` and try a new tempo. Run `python3 -m zestsdk preview aurora.zplug aurora.preview.html` to try the visuals.
+
+## Build a single-file caption plugin
+
+From the same repository root, run the following commands.
+
+```bash
 python3 -m zestsdk init caption tide.json --author demo --id tide
 python3 -m zestsdk preview tide.json tide.preview.html
 ```
@@ -82,7 +97,7 @@ Select an illustration to open the source. Replace `caption` in `init caption` w
 <details>
 <summary><strong>How do plugins work?</strong></summary>
 
-Host API `1.0.0` reads a `manifest` for identity, versions, capabilities, and dependencies, plus a `recipe` describing the effect. You can generate both objects in any language. See the [format reference](docs/contract.en.md).
+Host API `1.1.0` supports [multiple features and custom APIs](docs/modules.en.md). For a single recipe, it reads a `manifest` for identity, versions, capabilities, and dependencies, plus a `recipe` describing the effect. You can generate both objects in any language. See the [format reference](docs/contract.en.md).
 
 Previews use local synthetic inputs. Captions receive only the specified text. Poll visuals receive public counts. Scene checks are read-only. The author must accept any proposed arrangement. Packages contain no executable scripts and cannot start a show or release a cue.
 

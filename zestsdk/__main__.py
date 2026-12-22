@@ -40,6 +40,8 @@ def main():
     for name in ("check", "pack", "preview"):
         parser = sub.add_parser(name)
         parser.add_argument("input", type=Path)
+        if name=="preview":
+            parser.add_argument("--with", dest="deps", type=Path, action="append", default=[], help="Local dependency package")
         if name != "check":
             parser.add_argument("output", type=Path)
     lock = sub.add_parser("lock", help="Check the complete local dependency graph")
@@ -71,7 +73,14 @@ def main():
                 write(args.output, canonical(packet) + b"\n")
             elif args.command == "preview":
                 from .preview import html
-                write(args.output, html(src).encode())
+                deps = {}
+                for path in args.deps:
+                    item = read(path)
+                    key = verify(item)
+                    if key in deps or key == verify(packet):
+                        raise Invalid("DUPLICATE",key,"每个标识仅选择一个版本")
+                    deps[key] = item
+                write(args.output, html(src, deps).encode())
     except (Invalid, OSError) as error:
         print(error, file=sys.stderr)
         return 1

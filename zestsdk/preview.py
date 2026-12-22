@@ -3,8 +3,24 @@ from pathlib import Path
 from .contract import validate, canonical
 
 
-def html(source):
+def module_html(source, dependencies):
+    from .contract import build, key
+    from .modules import tools
+    name = key(source["manifest"])
+    inventory = {**dependencies, name:build(source)}
+    interfaces = [(name+"#"+k, fn["returns"]) for k,fn in source["provides"].items()]
+    interfaces += [(name+"#"+k, s["title"]) for k,s in source["slots"].items()]
+    obj = dict(manifest=source["manifest"],tools=tools(name,inventory),interfaces=interfaces)
+    base = Path(__file__)
+    draw = base.with_name("surface.js").read_text("utf-8").replace("export function ", "function ")
+    payload = canonical(obj).decode("utf-8").replace("<", "\\u003c").replace(">", "\\u003e")
+    return base.with_name("preview.html").read_text("utf-8").replace("/*RENDERER*/",draw).replace("/*SOURCE*/",payload)
+
+
+def html(source, dependencies=None):
     validate(source)
+    if source["manifest"]["schemaVersion"]==2:
+        return module_html(source,dependencies or {})
     functions = Path(__file__).with_name("render.js").read_text("utf-8")
     sample = canonical(source).decode("utf-8").replace("<", "\\u003c").replace(">", "\\u003e")
     return """<!doctype html><html lang="zh-CN"><meta charset="utf-8">

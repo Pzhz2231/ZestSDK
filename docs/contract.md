@@ -9,7 +9,7 @@
 | schemaVersion | 整数 1 |
 | publisherId, pluginId | 各 1–32 位。小写英文字母开头，后接小写字母、数字或连字符。两个字段用 / 连接为全名 |
 | version | 三段非负整数，每段最多五位，无前导零。同版内容保持不变，修改后升版 |
-| hostApiRange | 两个版本的数组。包含下限，排除上限。当前宿主 API 为 1.0.0 |
+| hostApiRange | 两个版本的数组。包含下限，排除上限。当前宿主 API 为 1.1.0 |
 | name, summary | 1–44、1–160 个字符 |
 | extensionPoint | 每包单个扩展点。取值和权限见下表 |
 | requiredCapabilities | 严格匹配对应能力集合，宿主需另行核准 |

@@ -5,7 +5,7 @@ import json
 import re
 import unicodedata
 
-HOST = "1.0.0"
+HOST = "1.1.0"
 FORMAT = "zest.plugin/1"
 MAX_BYTES = 65536
 POINTS = {
@@ -160,6 +160,13 @@ def recipe(point, body):
 
 def validate(src, host=HOST):
     """Validate a source document and return its publisher-qualified ID."""
+    if type(src) is dict and type(src.get("manifest")) is dict and src["manifest"].get("schemaVersion")==2:
+        from .modules import compile_module
+        try:
+            compile_module(src, host=host)
+        except UnicodeError as exc:
+            raise Invalid("FORMAT","$","无效字符") from exc
+        return key(src["manifest"])
     fields(src, "manifest recipe", "$")
     m = src["manifest"]
     fields(m, "schemaVersion publisherId pluginId version name summary extensionPoint "
@@ -218,7 +225,7 @@ def resolve(roots, inventory, host=HOST):
     def walk(name, bounds, trail):
         path = " → ".join([*trail, name])
         require(name not in active, path, "依赖成环", "CYCLE")
-        require(len(trail) < 12 and len(result) < 64, path, "依赖图过大", "BUDGET")
+        require(len(trail) < 12, path, "依赖层级过深", "BUDGET")
         require(name in inventory, path, "缺少已启用的依赖", "MISSING")
         pkg = inventory[name]
         require(verify(pkg, host) == name, path, "依赖标识不符", "INTEGRITY")
@@ -228,10 +235,14 @@ def resolve(roots, inventory, host=HOST):
                     + ")，当前为 " + m["version"], "VERSION")
         if name in result:
             return
+        require(len(result) + len(active) < 64, path, "依赖图过大", "BUDGET")
         active.add(name)
         for dep, interval_ in sorted(m["dependencies"].items()):
             walk(dep, interval_, [*trail, name])
         active.remove(name)
+        if m["schemaVersion"] == 2:
+            from .modules import compile_module
+            compile_module(pkg["source"], inventory, host)
         result[name] = {"version": m["version"], "sha256": pkg["sha256"],
                         "grants": sorted(m["requiredCapabilities"])}
 
