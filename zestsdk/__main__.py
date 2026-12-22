@@ -115,6 +115,9 @@ def main():
     ls.add_argument("packages", nargs="*", type=Path)
     ls.add_argument("--draft", type=Path, help="Include interfaces declared in this local v2 draft")
     ls.add_argument("--json", action="store_true", help="Print machine-readable signatures")
+    bench = sub.add_parser("workbench", help="Create an offline visual starter with local plugin interfaces")
+    bench.add_argument("output", type=Path, help="A new .html file")
+    bench.add_argument("--with", dest="deps", type=Path, action="append", default=[], help="Local plugin package or kit")
     new = sub.add_parser("new", help="Create an editable v2 module from an interface signature")
     new.add_argument("id", help="publisher/plugin")
     new.add_argument("output", type=Path)
@@ -180,7 +183,12 @@ def main():
     extract.add_argument("--plugin", help="Required for multiple root plugins")
     args = cli.parse_args()
     try:
-        if args.command == "revise":
+        if args.command == "workbench":
+            from . import workbench
+            if args.output.suffix.lower() != ".html":
+                cli.error("Choose a new .html output path")
+            write(args.output, workbench.html(inventory(args.deps)).encode())
+        elif args.command == "revise":
             draft = revise(source(args.input), args.version)
             output = (json.dumps(draft, ensure_ascii=False, indent=2) + "\n").encode()
             write(args.output, output if len(output) <= MAX_BYTES else canonical(draft) + b"\n")

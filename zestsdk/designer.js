@@ -60,7 +60,7 @@ const showValue=v=>typeof v==='number'&&!Number.isInteger(v)?String(+v.toFixed(4
 const isShape=v=>Object.hasOwn(labels,v)
 const references=(val,id)=>val==='$field.'+id||!!(val&&typeof val==='object'&&Object.values(val).some(v=>references(v,id)))
 
-// actions.apply receives only the editable declaration. It never registers a plugin.
+// Return source and a separate preview copy. Registering a plugin is outside the editor.
 export function design(host,source,tools=[],actions={}){
  const start=clone({src:source,linked:tools}),original=encoded(source)
  let doc=clone(start),tool=0,index=0,section='设计',compare=false,drag=null,busy=false
@@ -178,7 +178,7 @@ export function design(host,source,tools=[],actions={}){
  async function accept(){
   if(checkBlocked())return
   busy=true;base.inert=true
-  try{await actions.apply(clone(doc.src))}
+  try{await actions.apply(clone(doc.src),clone(doc.linked))}
   catch(e){status(e.message,true)}
   finally{base.inert=false;busy=false}
  }
