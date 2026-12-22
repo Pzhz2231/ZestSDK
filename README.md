@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.3.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.4.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>为 ZestLab 开发互动演出插件</strong></p>
@@ -62,6 +62,18 @@ python3 -m zestsdk preview counter.json counter.preview.html --with tempo.zplug
 ```
 
 打开预览，把 `seconds` 设为 48、`bpm` 设为 100，结果应为 **80 拍**。你也可以[定义新接口，或带走单文件开发工具](docs/modules.md#discovery)。
+
+### 把插件和依赖一起交给别人
+
+上面的排练助手需要拍点接口。从 0.4.0 开始，可以一起打成一个离线组合。收件人只需要 `.zkit` 和 ZestSDK，就能核对依赖、许可和能力，并在本地预览。
+
+```bash
+python3 -m zestsdk kit band.zkit setlist.zplug --with tempo.zplug
+python3 -m zestsdk inspect band.zkit
+python3 -m zestsdk preview band.zkit band.preview.html
+```
+
+[了解组合交接、升级和回退](docs/kits.md)　·　[让助手准备交接包](docs/kits.md#assistant)
 
 ## 试试单文件字幕插件
 

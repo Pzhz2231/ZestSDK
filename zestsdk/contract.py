@@ -46,6 +46,10 @@ def digest(obj):
 
 def parse(raw):
     """Decode bounded UTF-8 JSON. Reject duplicate keys and non-integer numbers."""
+    return _decode(raw, MAX_BYTES)
+
+
+def _decode(raw, limit):
     def pairs(items):
         obj = dict(items)
         require(len(obj) == len(items), "$", "字段重复")
@@ -57,8 +61,8 @@ def parse(raw):
     try:
         if isinstance(raw, str):
             raw = raw.encode("utf-8")
-        require(isinstance(raw, bytes) and 0 < len(raw) <= MAX_BYTES, "$",
-                "文件须为 1 至 65536 字节", "BUDGET")
+        require(isinstance(raw, bytes) and 0 < len(raw) <= limit, "$",
+                f"文件须为 1 至 {limit} 字节", "BUDGET")
         return json.loads(raw.decode("utf-8"), object_pairs_hook=pairs,
                           parse_constant=bad_number, parse_float=bad_number)
     except Invalid:

@@ -7,6 +7,7 @@ from importlib.resources import files
 from pathlib import Path
 from .contract import MAX_BYTES, Invalid, build, canonical, parse, resolve, validate, verify
 from .scaffold import catalog, scaffold
+from .kit import MAX_KIT_BYTES, make_kit, parse_kit, report
 
 EXAMPLES = ("caption", "echo", "inspect", "sequence")
 
@@ -14,6 +15,19 @@ EXAMPLES = ("caption", "echo", "inspect", "sequence")
 def read(path):
     with path.open("rb") as handle:
         return parse(handle.read(MAX_BYTES + 1))
+
+
+def read_kit(path):
+    with path.open("rb") as handle:
+        return parse_kit(handle.read(MAX_KIT_BYTES + 1))
+
+
+def selected(kit, name):
+    if not name and len(kit["roots"]) == 1:
+        name = kit["roots"][0]
+    if name not in kit["packages"]:
+        raise Invalid("SELECT", "--plugin", "请选择包内的一个插件标识")
+    return kit["packages"][name]
 
 
 def source(path):
@@ -31,15 +45,32 @@ def write(path, data):
     print(path)
 
 
-def inventory(paths, exclude=None):
+def inventory(paths, exclude=None, *, allow_kit=True):
     items = {}
     for path in paths:
-        package = read(path)
-        name = verify(package)
-        if name in items or name == exclude:
-            raise Invalid("DUPLICATE", name, "每个标识仅选择一个版本")
-        items[name] = package
+        if allow_kit and path.suffix.lower() == ".zkit":
+            group = read_kit(path)["packages"]
+        else:
+            package = read(path)
+            group = {verify(package): package}
+        for name, packet in group.items():
+            if name in items or name == exclude:
+                raise Invalid("DUPLICATE", name, "每个标识仅选择一个版本")
+            items[name] = packet
     return items
+
+
+def print_kit(kit, as_json):
+    view = report(kit)
+    if as_json:
+        print(json.dumps(view, ensure_ascii=False, indent=2))
+        return
+    print("SHA-256", view["sha256"])
+    for item in view["entries"]:
+        print("root" if item["root"] else "dependency", item["id"], item["version"], item["license"])
+        print("  ", item["sha256"], "·", ", ".join(item["grants"]) or "no host grants")
+        for dep, bounds in item["dependencies"].items():
+            print("   ->", dep, "[" + ", ".join(bounds) + ")")
 
 
 def list_api(api):
@@ -74,14 +105,46 @@ def main():
         parser = sub.add_parser(name)
         parser.add_argument("input", type=Path)
         if name=="preview":
+            parser.add_argument("--plugin", help="Select a plugin from a .zkit input")
             parser.add_argument("--with", dest="deps", type=Path, action="append", default=[], help="Local dependency package")
         if name != "check":
             parser.add_argument("output", type=Path)
     lock = sub.add_parser("lock", help="Check the complete local dependency graph")
     lock.add_argument("packages", nargs="+", type=Path)
+    kit = sub.add_parser("kit", help="Pack public .zplug files with exact, local dependencies")
+    kit.add_argument("output", type=Path)
+    kit.add_argument("roots", nargs="+", type=Path, help="Top-level plugins")
+    kit.add_argument("--with", dest="deps", type=Path, action="append", default=[], help="Required .zplug")
+    inspect = sub.add_parser("inspect", help="Check a .zkit and show the dependency-first review order")
+    inspect.add_argument("input", type=Path)
+    inspect.add_argument("--expect", help="Compare an independently obtained kit content SHA-256")
+    inspect.add_argument("--json", action="store_true")
+    extract = sub.add_parser("extract", help="Write one original plugin from a .zkit to a new file")
+    extract.add_argument("input", type=Path)
+    extract.add_argument("output", type=Path)
+    extract.add_argument("--plugin", help="Required for multiple root plugins")
     args = cli.parse_args()
     try:
-        if args.command == "catalog":
+        if args.command == "kit":
+            if args.output.suffix.lower() != ".zkit":
+                cli.error("Choose an output file ending in .zkit")
+            roots = inventory(args.roots, allow_kit=False)
+            deps = inventory(args.deps, allow_kit=False)
+            overlap = sorted(roots.keys() & deps.keys())
+            if overlap:
+                raise Invalid("DUPLICATE", overlap[0], "主插件不需要再列为依赖")
+            kit = make_kit(list(roots), {**roots, **deps})
+            write(args.output, canonical(kit) + b"\n")
+            print_kit(kit, False)
+        elif args.command == "inspect":
+            kit = read_kit(args.input)
+            if args.expect is not None and args.expect != kit["sha256"]:
+                raise Invalid("INTEGRITY", "--expect", "与另行取得的组合内容摘要不一致")
+            print_kit(kit, args.json)
+        elif args.command == "extract":
+            packet = selected(read_kit(args.input), args.plugin)
+            write(args.output, canonical(packet) + b"\n")
+        elif args.command == "catalog":
             api = catalog(inventory(args.packages))
             if args.json:
                 print(json.dumps(api, ensure_ascii=False, indent=2))
@@ -101,7 +164,18 @@ def main():
         elif args.command == "lock":
             items = inventory(args.packages)
             print(json.dumps(resolve(items, items), indent=2, ensure_ascii=False))
+        elif args.command == "preview" and args.input.suffix.lower() == ".zkit":
+            from .preview import html
+            if args.deps:
+                cli.error("Preview uses the exact dependencies inside the .zkit")
+            kit = read_kit(args.input)
+            packet = selected(kit, args.plugin)
+            name = verify(packet)
+            deps = {k: v for k, v in kit["packages"].items() if k != name}
+            write(args.output, html(packet["source"], deps).encode())
         else:
+            if getattr(args, "plugin", None):
+                cli.error("--plugin selects a plugin inside a .zkit")
             src = source(args.input)
             packet = build(src)
             print("OK", verify(packet), src["manifest"]["version"], packet["sha256"])

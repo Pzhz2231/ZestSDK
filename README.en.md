@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.3.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.4.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>Build plugins for ZestLab, the interactive show authoring workstation.</strong></p>
@@ -60,6 +60,18 @@ python3 -m zestsdk preview counter.json counter.preview.html --with tempo.zplug
 ```
 
 Open the preview and set `seconds` to 48 and `bpm` to 100. You should see **80 beats**. You can [define your own interfaces or build the portable CLI](docs/modules.en.md#discovery).
+
+### Hand off a plugin with its dependencies
+
+The rehearsal assistant above uses the tempo provider. From SDK 0.4.0, you can hand them over in one offline kit. The recipient can inspect the versions, licenses and capabilities, then preview the tool using only the `.zkit` file and ZestSDK.
+
+```bash
+python3 -m zestsdk kit band.zkit setlist.zplug --with tempo.zplug
+python3 -m zestsdk inspect band.zkit
+python3 -m zestsdk preview band.zkit band.preview.html
+```
+
+[Offline handoff, updates and rollback](docs/kits.en.md) · [Ask an assistant to prepare a kit](docs/kits.en.md#assistant)
 
 ## Build a single-file caption plugin
 

@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 dist/
 *.zplug
+*.zkit
 *.preview.html
 *.egg-info/
 .DS_Store
