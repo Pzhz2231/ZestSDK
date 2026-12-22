@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.6.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.7.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>Build plugins for ZestLab, the interactive show authoring workstation.</strong></p>
@@ -67,6 +67,17 @@ python3 -m zestsdk preview counter.json counter.preview.html --with tempo.zplug
 ```
 
 Open the preview and set `seconds` to 48 and `bpm` to 100. You should see **80 beats**. You can [define your own interfaces or build the portable CLI](docs/modules.en.md#discovery).
+
+### One plugin, two places to use it
+
+Keep the counter above and add a scene panel from a named slot. Calculate beats in a standalone tool and check what the current scene still needs in Studio.
+
+```bash
+python3 -m zestsdk add counter.json duo.json --entry status --title "Scene timing" --using "workshop/tempo#timing" --with tempo.zplug
+python3 -m zestsdk design duo.json duo.design.html --with tempo.zplug
+```
+
+Switch between the two contributions in the designer. The [composition guide](docs/compose.en.md) also covers calling functions in your own draft.
 
 ### Hand off a plugin with its dependencies
 

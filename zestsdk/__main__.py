@@ -7,6 +7,7 @@ from importlib.resources import files
 from pathlib import Path
 from .contract import MAX_BYTES, Invalid, build, canonical, parse, resolve, validate, verify
 from .scaffold import catalog, scaffold
+from .composition import extend, interfaces
 from .revisions import compare, revise
 from .kit import MAX_KIT_BYTES, make_kit, parse_kit, report
 
@@ -111,12 +112,20 @@ def main():
     sub = cli.add_subparsers(dest="command", required=True)
     ls = sub.add_parser("catalog", help="Discover adapters, reusable functions and user-defined slots")
     ls.add_argument("packages", nargs="*", type=Path)
+    ls.add_argument("--draft", type=Path, help="Include interfaces declared in this local v2 draft")
     ls.add_argument("--json", action="store_true", help="Print machine-readable signatures")
     new = sub.add_parser("new", help="Create an editable v2 module from an interface signature")
     new.add_argument("id", help="publisher/plugin")
     new.add_argument("output", type=Path)
     new.add_argument("--using", default="home.tool", help="Native port or publisher/plugin#name")
     new.add_argument("--with", dest="deps", type=Path, action="append", default=[], help="Local provider package")
+    add = sub.add_parser("add", help="Append an editable contribution to a v2 draft")
+    add.add_argument("input", type=Path)
+    add.add_argument("output", type=Path)
+    add.add_argument("--entry", required=True, help="A unique local entry ID")
+    add.add_argument("--using", required=True, help="Native port or publisher/plugin#name")
+    add.add_argument("--title", help="Title in the host")
+    add.add_argument("--with", dest="deps", type=Path, action="append", default=[], help="Dependency package or kit")
     init = sub.add_parser("init", help="Create a new editable manifest and recipe")
     init.add_argument("example", choices=EXAMPLES)
     init.add_argument("output", type=Path)
@@ -194,11 +203,23 @@ def main():
             packet = selected(read_kit(args.input), args.plugin)
             write(args.output, canonical(packet) + b"\n")
         elif args.command == "catalog":
-            api = catalog(inventory(args.packages))
+            local = inventory(args.packages)
+            api = interfaces(source(args.draft), local) if args.draft else catalog(local)
             if args.json:
                 print(json.dumps(api, ensure_ascii=False, indent=2))
             else:
                 list_api(api)
+        elif args.command == "add":
+            src = source(args.input)
+            draft = extend(src, args.entry, args.using, inventory(args.deps), title=args.title)
+            original, current = src["manifest"], draft["manifest"]
+            extra = sorted(set(current["requiredCapabilities"]) - set(original["requiredCapabilities"]))
+            payload = (json.dumps(draft, ensure_ascii=False, indent=2) + "\n").encode()
+            write(args.output, payload if len(payload) <= MAX_BYTES else canonical(draft) + b"\n")
+            print("Draft only ·", args.entry, "·", current["offlinePolicy"])
+            print("Additional declared capabilities:", ", ".join(extra) or "none")
+            for name in sorted(current["dependencies"].keys() - original["dependencies"].keys()):
+                print("Requires", name, "[" + ", ".join(current["dependencies"][name]) + ")")
         elif args.command == "new":
             src = scaffold(args.id, args.using, inventory(args.deps))
             write(args.output, (json.dumps(src, ensure_ascii=False, indent=2) + "\n").encode())

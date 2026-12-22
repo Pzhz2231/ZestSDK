@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.6.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.7.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>为 ZestLab 开发互动演出插件</strong></p>
@@ -69,6 +69,17 @@ python3 -m zestsdk preview counter.json counter.preview.html --with tempo.zplug
 ```
 
 打开预览，把 `seconds` 设为 48、`bpm` 设为 100，结果应为 **80 拍**。你也可以[定义新接口，或带走单文件开发工具](docs/modules.md#discovery)。
+
+### 一个插件可以有多少种用法？
+
+沿用刚才的计数器，把同一作者提供的场次接口加进去。在独立工具里算拍数，在 Studio 里看这一场要补齐什么资料。
+
+```bash
+python3 -m zestsdk add counter.json duo.json --entry status --title "本场节奏" --using "workshop/tempo#timing" --with tempo.zplug
+python3 -m zestsdk design duo.json duo.design.html --with tempo.zplug
+```
+
+在设计器里切换两项功能，修改其中一项时保留另一项。[组合功能指南](docs/compose.md)还演示了如何调用自己刚写的函数。
 
 ### 把插件和依赖一起交给别人
 
