@@ -1,41 +1,114 @@
-# ZestSDK
+<div align="center">
+  <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
+  <br><br>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.1.0"></a>
+  <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
+  <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
+  <p><strong>为 ZestLab 开发互动演出插件</strong></p>
+  <p>
+    <a href="#quickstart">快速开始</a> ·
+    <a href="#examples">示例库</a> ·
+    <a href="docs/contract.md">接口文档</a> ·
+    <a href="CONTRIBUTING.md">贡献</a> ·
+    <a href="https://github.com/Pzhz2231/ZestSDK/issues">反馈</a>
+  </p>
+  <p>简体中文 &nbsp;·&nbsp; <a href="README.en.md">English</a></p>
+</div>
 
-给互动演出写一个插件。用一份小型 JSON 描述编排建议、分组视觉、字幕版式或场次检查，在本机预览并生成可移交的 .zplug 文件。
+**ZestLab** 是一款专业智能演出工作台。用 ZestSDK，你可以为一场演出设计字幕、把观众投票变成可视化反馈，或把常用的编排和检查规则交给其他创作者复用。
 
-**Developer preview · 0.1.0**　Python 3.10+ 标准库，无需安装依赖、创建账号或连接服务。宿主接口版本为 1.0.0。初版采用声明式扩展，开发者可以用任何语言生成符合约定的数据，宿主不会执行包里的脚本。
+插件由一份 JSON 描述。你可以在本机完成创作、预览、校验和打包。只需 Python 3.10+ 和浏览器，无需账号、密钥或第三方依赖。
 
-## 做第一款字幕插件
+<a name="quickstart"></a>
+## 做出第一款字幕插件
 
-下载或克隆本仓库。在根目录运行以下命令，Windows 可将 python3 替换为 py。
+```bash
+git clone https://github.com/Pzhz2231/ZestSDK.git
+cd ZestSDK
+python3 -m zestsdk init caption tide.json --author demo --id tide
+python3 -m zestsdk preview tide.json tide.preview.html
+```
 
-    python3 -m zestsdk init caption tide.json --author demo --id tide
-    python3 -m zestsdk check tide.json
-    python3 -m zestsdk preview tide.json tide.preview.html
-    python3 -m zestsdk pack tide.json tide.zplug
-    python3 -m zestsdk check tide.zplug
+用浏览器打开 **`tide.preview.html`**，输入一句台词试试。现在打开 `tide.json`，把 `recipe.position` 改成 `"top"`，把 `recipe.accent` 改成 `"#7CEBD2"`。保存后再生成一份预览，和原稿并排看。
 
-用浏览器打开 tide.preview.html。把 tide.json 的 recipe.position 改为 top，把 accent 改为 #80F0DE，更新版本为 0.1.1。改用新输出文件名再预览与打包。预览页只使用本地合成输入，打包工具不会覆盖旧文件。
+```bash
+python3 -m zestsdk preview tide.json tide-top.preview.html
+```
 
-## 从四种示例开始
+确认样式后，生成你的第一个 **`.zplug`** 文件。
 
-| init 参数 | 扩展点 | 你可以定制什么 |
-|---|---|---|
-| caption | visual.caption | 字号、位置、文字颜色、衬底和装饰 |
-| echo | interaction.aggregate | 已公开各组选择数的图形、配色与数值显示 |
-| inspect | agent.dependencies | 当前场的只读统计、提醒阈值和提示语 |
-| sequence | score.arrangement | 一组可编辑场景、素材占位和导演确认点 |
+```bash
+python3 -m zestsdk check tide.json
+python3 -m zestsdk pack tide.json tide.zplug
+python3 -m zestsdk check tide.zplug
+```
 
-每个示例可在 zestsdk/examples 目录单独查看。自定义插件请使用自己的发布者名。只有主程序随附的版本可以使用 zestlab 名称。init 生成的插件默认使用 LicenseRef-Private。要分发自己的作品，请先确认权利和许可范围。
+看到 `OK demo/tide 0.1.0` 和内容摘要即完成。命令只写新文件，重新试作时请换一个输出文件名。Windows 可用 `py -3` 替代 `python3`。
 
-## 接口与验证
+<a name="examples"></a>
+## 从示例开始创作
 
-阅读[插件格式和版本规则](docs/contract.md)。若插件声明依赖，使用以下命令检查你选择的全部包。检查不会下载插件或替你同意权限。
+点击示意图查看可编辑的源文件。把上面 `init caption` 中的 `caption` 换成任何一个示例名，就能创建自己的版本。
 
-    python3 -m zestsdk lock tide.zplug
-    python3 -m unittest discover -s tests
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="zestsdk/examples/caption.json"><img src="docs/brand/caption.svg" width="100%" alt="字幕版式"></a>
+      <br><br>
+      <strong><a href="zestsdk/examples/caption.json">字幕版式</a></strong> &nbsp; <code>caption</code>
+      <p>用文字、描边和衬底设计字幕，尝试不同的字号与位置。</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="zestsdk/examples/echo.json"><img src="docs/brand/echo.svg" width="100%" alt="分组回声"></a>
+      <br><br>
+      <strong><a href="zestsdk/examples/echo.json">分组回声</a></strong> &nbsp; <code>echo</code>
+      <p>将已公开的选项计数绘成圆环、条形或点阵。</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="zestsdk/examples/sequence.json"><img src="docs/brand/sequence.svg" width="100%" alt="场景序列"></a>
+      <br><br>
+      <strong><a href="zestsdk/examples/sequence.json">场景序列</a></strong> &nbsp; <code>sequence</code>
+      <p>预留声画轨道与素材时长，逐场安排导演确认点。</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="zestsdk/examples/inspect.json"><img src="docs/brand/inspect.svg" width="100%" alt="场次依赖检查"></a>
+      <br><br>
+      <strong><a href="zestsdk/examples/inspect.json">场次依赖检查</a></strong> &nbsp; <code>inspect</code>
+      <p>按阈值提示待绑素材、静音轨道和缺少的导演确认点。</p>
+    </td>
+  </tr>
+</table>
 
-摘要用于比对内容，不能证明发布者身份。开发包不包含主程序、真实作品、账号、运行授权或设备接口。请勿向公共问题区提交工程、密钥或观众数据。
+<details>
+<summary><strong>插件如何接入演出？</strong></summary>
 
-## License
+宿主接口为 `1.0.0`。`manifest` 声明身份、版本、能力和依赖，`recipe` 描述效果。你也可以用其他语言生成这两部分。[查看字段、许可与版本规则](docs/contract.md)。
 
-[Apache-2.0](LICENSE) applies to the SDK, documentation and bundled examples in this repository. Product names and trademarks are not licensed by this grant.
+预览使用本地合成输入。字幕只接收创作者指定的文字，分组回声只读取公开计数。场次检查只读，编排建议由创作者确认后才会写入工程。插件包不执行脚本，不能接管演出或代替导演放行。
+
+</details>
+
+<details>
+<summary><strong>如何核对依赖和版本？</strong></summary>
+
+修改已分发的插件时，请递增 `manifest.version`。将本地依赖包依次列在主包后面。工具会检查版本范围、缺件、循环依赖和内容摘要。
+
+```bash
+python3 -m zestsdk lock tide.zplug
+```
+
+`lock` 不会下载或安装插件。摘要只能用于核对内容，发布者身份和授权需要另行确认。
+
+</details>
+
+## 一起完善 ZestSDK
+
+欢迎贡献能解决实际演出问题的示例和改进。请先读[贡献指南](CONTRIBUTING.md)，再用合成数据[提交问题](https://github.com/Pzhz2231/ZestSDK/issues/new)或发起 Pull Request。请勿上传真实工程、观众数据或密钥。
+
+## 许可
+
+本仓库的 SDK、文档和内置示例采用 [Apache-2.0](LICENSE)。ZestLab 主程序另行提供。品牌名称与标志不随此许可授予商标使用权。
+
+`init` 新建的插件默认标为 `LicenseRef-Private`。你可以自行选择作品的许可，分发前请核对所用内容的权利与署名要求。

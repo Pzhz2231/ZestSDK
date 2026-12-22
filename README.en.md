@@ -1,0 +1,112 @@
+<div align="center">
+  <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
+  <br><br>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.1.0"></a>
+  <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
+  <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
+  <p><strong>Build plugins for ZestLab, the interactive show authoring workstation.</strong></p>
+  <p>
+    <a href="#quickstart">Quick start</a> ·
+    <a href="#examples">Examples</a> ·
+    <a href="docs/contract.en.md">API</a> ·
+    <a href="CONTRIBUTING.md">Contribute</a> ·
+    <a href="https://github.com/Pzhz2231/ZestSDK/issues">Issues</a>
+  </p>
+  <p><a href="README.md">简体中文</a> &nbsp;·&nbsp; English</p>
+</div>
+
+Design captions, visualize public poll results, propose a sequence of scenes, or check a scene before rehearsal. Each plugin is a JSON document. Create, preview, check, and package it locally with **Python 3.10+** and a browser. No account, API key, or third-party dependency is required.
+
+<a name="quickstart"></a>
+## Build your first caption plugin
+
+```bash
+git clone https://github.com/Pzhz2231/ZestSDK.git
+cd ZestSDK
+python3 -m zestsdk init caption tide.json --author demo --id tide
+python3 -m zestsdk preview tide.json tide.preview.html
+```
+
+Open **`tide.preview.html`** in your browser and try a line of dialogue. Edit `tide.json` to set `recipe.position` to `"top"` and `recipe.accent` to `"#7CEBD2"`. Save and create a second preview to compare both designs.
+
+```bash
+python3 -m zestsdk preview tide.json tide-top.preview.html
+```
+
+When you like the result, build your first **`.zplug`** file.
+
+```bash
+python3 -m zestsdk check tide.json
+python3 -m zestsdk pack tide.json tide.zplug
+python3 -m zestsdk check tide.zplug
+```
+
+Look for `OK demo/tide 0.1.0` followed by the content digest. Each command writes to a new file. Use a fresh output name when repeating a step. On Windows, use `py -3` in place of `python3`.
+
+<a name="examples"></a>
+## Explore the examples
+
+Select an illustration to open the source. Replace `caption` in `init caption` with the example name to make your own copy.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="zestsdk/examples/caption.json"><img src="docs/brand/caption.svg" width="100%" alt="Caption layout"></a>
+      <br><br>
+      <strong><a href="zestsdk/examples/caption.json">Caption layout</a></strong> &nbsp; <code>caption</code>
+      <p>Style a line of dialogue with a frame, ribbon, or underline.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="zestsdk/examples/echo.json"><img src="docs/brand/echo.svg" width="100%" alt="Group echo"></a>
+      <br><br>
+      <strong><a href="zestsdk/examples/echo.json">Group echo</a></strong> &nbsp; <code>echo</code>
+      <p>Turn public counts into rings, bars, or dots.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="zestsdk/examples/sequence.json"><img src="docs/brand/sequence.svg" width="100%" alt="Scene sequence"></a>
+      <br><br>
+      <strong><a href="zestsdk/examples/sequence.json">Scene sequence</a></strong> &nbsp; <code>sequence</code>
+      <p>Plan media slots and create a manual cue for each scene.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="zestsdk/examples/inspect.json"><img src="docs/brand/inspect.svg" width="100%" alt="Scene checks"></a>
+      <br><br>
+      <strong><a href="zestsdk/examples/inspect.json">Scene checks</a></strong> &nbsp; <code>inspect</code>
+      <p>Flag unbound clips, muted tracks, and missing director cues.</p>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>How do plugins work?</strong></summary>
+
+Host API `1.0.0` reads a `manifest` for identity, versions, capabilities, and dependencies, plus a `recipe` describing the effect. You can generate both objects in any language. See the [format reference](docs/contract.en.md).
+
+Previews use local synthetic inputs. Captions receive only the specified text. Poll visuals receive public counts. Scene checks are read-only. The author must accept any proposed arrangement. Packages contain no executable scripts and cannot start a show or release a cue.
+
+</details>
+
+<details>
+<summary><strong>How do I check dependencies?</strong></summary>
+
+Bump `manifest.version` whenever you change a distributed plugin. For dependencies, list each local package after the first. Check version ranges, missing packages, cycles, and digests with one command.
+
+```bash
+python3 -m zestsdk lock tide.zplug
+```
+
+`lock` does not install or download anything. Content digests help compare files. Verify authorship and permissions separately.
+
+</details>
+
+## Contribute
+
+Read the [contribution guide](CONTRIBUTING.md) to suggest a change, submit an example, or [report an issue](https://github.com/Pzhz2231/ZestSDK/issues/new). Use synthetic examples only. Keep project files, credentials, and audience information private.
+
+## License
+
+The SDK, documentation, and bundled examples in this repository use the [Apache License 2.0](LICENSE). ZestLab application software is distributed separately. No trademark rights to the brand or logo are granted.
+
+New plugins created by `init` start with `LicenseRef-Private`. Choose a suitable license for your own work and check attribution requirements before sharing.

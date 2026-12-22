@@ -1,0 +1,33 @@
+# 参与 ZestSDK 开发 · Contributing
+
+[简体中文首页](README.md) · [English overview](README.en.md) · [格式参考](docs/contract.md)
+
+## 贡献示例
+
+1. 从 [四个示例](zestsdk/examples) 里选一个场景，说明想解决的实际演出问题。用自己的 `publisherId`，不要使用内置名称 `zestlab`。
+2. 提交可编辑的 JSON，附最短的创建或预览命令、预期效果与所需能力。只使用你有权贡献的内容和合成输入。
+3. 改动格式或渲染器时，请补充可复现的测试和中英文说明。涉及宿主兼容时，先在 Issue 说明对旧插件的影响。
+4. 在本地跑完下面的命令后，从自己的分支发起 Pull Request。请勿提交输出包、预览页、缓存、演出工程、真实媒体、口令或观众数据。
+
+## Local checks
+
+```bash
+python3 -m unittest discover -s tests
+python3 -m zestsdk check zestsdk/examples/caption.json
+python3 -m zestsdk preview zestsdk/examples/caption.json caption.preview.html
+```
+
+Open `caption.preview.html` in a browser. Change the caption text, clear the layer, and display it again. Use a new file name to regenerate the preview.
+
+## Contributing an example
+
+1. Describe a use case for a show creator. Start from one of the [examples](zestsdk/examples) and use your own `publisherId`. The host reserves `zestlab` for bundled examples.
+2. Include editable JSON, a preview command, the expected result, and the capabilities needed. Use only synthetic inputs and content you have the right to contribute.
+3. For changes to the format or renderer, include reproducible tests and update both language references. Discuss compatibility changes in an issue before implementation.
+4. Open a pull request from a topic branch after running the local checks. Keep generated files, credentials, show files, media, and audience data out of the repository.
+
+## 反馈问题 · Reporting issues
+
+[新建 Issue](https://github.com/Pzhz2231/ZestSDK/issues/new)。请注明系统、Python 和浏览器版本，提供最小合成样例、操作步骤与实际结果。公开内容请先删除私人路径及账号信息。
+
+Include the operating system, Python and browser versions, a minimal synthetic example, steps, and the observed result. Remove personal paths and account information before posting. The repository uses [Apache-2.0](LICENSE).

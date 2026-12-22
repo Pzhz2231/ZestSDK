@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="384" viewBox="0 0 1280 384" role="img" aria-labelledby="name description">
+  <title id="name">ZestSDK · ZestLab</title>
+  <desc id="description">蓝绿交织的 ZestLab 标志与舞台光束。为互动演出开发插件。</desc>
+  <defs>
+    <linearGradient id="z" x1="0" y1="540" x2="472" y2="-42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0026fa"/><stop offset=".34" stop-color="#056fff"/><stop offset=".65" stop-color="#0fbdff"/><stop offset="1" stop-color="#acffda"/>
+    </linearGradient>
+    <linearGradient id="a" x2=".1" y2="1">
+      <stop stop-color="#1639a9"/><stop offset=".33" stop-color="#159cf2"/><stop offset="1" stop-color="#0762ff"/>
+    </linearGradient>
+    <linearGradient id="b" x1=".7" x2=".4" y2="1">
+      <stop stop-color="#27cafa"/><stop offset=".65" stop-color="#047dff"/><stop offset="1" stop-color="#042795"/>
+    </linearGradient>
+    <g id="mark">
+      <path fill="url(#a)" d="M0 267 C0 301 34 322 63 301 C176 216 303 190 371 75 H274 C232 121 144 159 77 197 L0 235Z"/>
+      <path fill="url(#b)" d="M542 275 C542 241 508 220 479 241 C366 326 239 352 171 467 H268 C310 421 398 383 465 345 L542 307Z"/>
+      <path fill="url(#z)" d="M0 270 V39 Q0 0 39 0 H503 C528 0 546 20 541 48 C520 162 392 249 293 301 C203 348 140 396 99 465 H465 V286 C465 256 476 232 504 232 C525 232 542 249 542 272 V503 Q542 542 503 542 H39 C14 542 -4 522 1 494 C22 380 150 293 249 241 C339 194 402 146 443 77 H77 V256 C77 286 66 310 38 310 C17 310 0 293 0 270Z"/>
+    </g>
+    <clipPath id="frame"><rect width="1280" height="384" rx="28"/></clipPath>
+    <radialGradient id="stage" cx=".84" cy=".42" r=".65">
+      <stop stop-color="#10316d"/><stop offset=".5" stop-color="#0a1c3a"/><stop offset="1" stop-color="#060b16"/>
+    </radialGradient>
+    <linearGradient id="pool" x1=".08" y1=".47" x2=".91" y2=".34">
+      <stop stop-color="#002359" stop-opacity="0"/><stop offset=".5" stop-color="#0b61eb" stop-opacity=".3"/><stop offset=".8" stop-color="#277af1" stop-opacity=".92"/><stop offset="1" stop-color="#66fdff"/>
+    </linearGradient>
+    <linearGradient id="beam" x1=".12" y1=".8" x2=".87" y2=".14">
+      <stop stop-color="#0346ff" stop-opacity="0"/><stop offset=".43" stop-color="#0943ff" stop-opacity=".85"/>
+      <stop offset=".68" stop-color="#168aff" stop-opacity=".05"/><stop offset="1" stop-color="#58edee" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="type" x1=".03" x2=".97" y1=".81" y2=".16">
+      <stop stop-color="#fff"/><stop offset=".54" stop-color="#f1f6ff"/><stop offset="1" stop-color="#9fe6ff"/>
+    </linearGradient>
+    <linearGradient id="fade"><stop stop-color="#070c17"/><stop offset=".38" stop-color="#070c17" stop-opacity=".89"/><stop offset=".6" stop-color="#070c17" stop-opacity="0"/></linearGradient>
+    <filter id="soft" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="frost" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+    <path id="arc" d="M326 440 C676 326 812 452 1082 181 S1317 -17 1530 -83"/>
+    <path id="rise" d="M410 478 C802 414 744 156 1112 96 Q1292 70 1392 -67"/>
+    <pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#b7e2ff" opacity=".18"/></pattern>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="384" fill="url(#stage)"/>
+    <rect width="1280" height="384" fill="url(#dots)"/>
+    <g fill="none">
+      <use xlink:href="#rise" stroke="url(#beam)" stroke-width="100" filter="url(#soft)" opacity=".66"/>
+      <use xlink:href="#arc" stroke="url(#pool)" stroke-width="128" filter="url(#soft)" opacity=".48"/>
+      <use xlink:href="#arc" stroke="url(#pool)" stroke-width="32" filter="url(#frost)" opacity=".57"/>
+      <path d="M590 445 Q869 304 880 80 C903 38 927 -16 984 -74" stroke="#0066ff" stroke-width="40" opacity=".26" filter="url(#soft)"/>
+      <path d="M686 420 C1065 298 1170 132 1390 104" stroke="#1391ff" stroke-width="52" opacity=".2" filter="url(#soft)"/>
+      <g stroke="url(#pool)" opacity=".68">
+        <use xlink:href="#arc" y="-18"/><use xlink:href="#arc" y="-6" opacity=".4"/><use xlink:href="#arc" y="3" stroke-width="2"/>
+        <use xlink:href="#arc" y="20" opacity=".4"/><use xlink:href="#arc" y="53" opacity=".5"/>
+        <use xlink:href="#arc" y="123" opacity=".35"/><use xlink:href="#rise" y="20" opacity=".3"/>
+        <use xlink:href="#rise" y="-56"/><use xlink:href="#rise" y="-48" opacity=".35"/>
+      </g>
+      <path d="M430 409 C871 378 720 -20 1120 -54" stroke="#359dff" stroke-width="1.2" opacity=".36"/>
+      <path d="M566 409 C846 304 682 -20 1006 -45" stroke="#6586ff" opacity=".42"/>
+      <path d="M775 420 C821 328 1013 408 1328 144" stroke="#8effee" opacity=".37"/>
+    </g>
+    <rect width="1280" height="384" fill="url(#fade)"/>
+    <g transform="translate(882 62) scale(.48)">
+      <use xlink:href="#mark" transform="translate(1,42)" filter="url(#soft)" opacity=".5"/>
+      <use xlink:href="#mark" transform="translate(1,26)" opacity=".42"/>
+      <use xlink:href="#mark" transform="translate(1,12)" opacity=".65"/>
+      <use xlink:href="#mark" stroke="#a6eeff" stroke-opacity=".35" stroke-width="1.5"/>
+    </g>
+    <g font-family="Inter,Helvetica Neue,Arial,sans-serif">
+      <text x="78" y="96" font-weight="700" font-size="30" fill="#fff" letter-spacing="-1">ZestLab</text>
+      <path d="M214 75v24" stroke="#607589"/>
+      <text x="239" y="94" font-weight="600" font-size="16" fill="#98adc2" letter-spacing="3">DEVELOPER TOOLS</text>
+      <text x="71" y="227" font-size="122" font-weight="700" letter-spacing="-7" fill="url(#type)">ZestSDK</text>
+      <text x="79" y="300" font-size="32" font-weight="400" letter-spacing="-.7" fill="#c3d2e8">Build plugins for interactive shows.</text>
+    </g>
+  </g>
+</svg>
