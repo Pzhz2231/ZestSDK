@@ -1,12 +1,13 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.4.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.5.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>为 ZestLab 开发互动演出插件</strong></p>
   <p>
     <a href="#quickstart">快速开始</a> ·
+    <a href="docs/designer.md">可视化编辑</a> ·
     <a href="#ai">AI 辅助开发</a> ·
     <a href="#examples">示例库</a> ·
     <a href="docs/modules.md">接口文档</a> ·
@@ -19,6 +20,12 @@
 **ZestLab** 是一款专业智能演出工作台。用 ZestSDK，你可以为一场演出设计字幕、把观众投票变成可视化反馈，或把常用的编排和检查规则交给其他创作者复用。
 
 插件由一份 JSON 描述。你可以在本机完成创作、预览、校验和打包。只需 Python 3.10+ 和浏览器，无需账号、密钥或第三方依赖。
+
+**想直接动手？**　用[插件设计器](docs/designer.md)在画布上拖动图层、试调投票占比，或给走台工具添加一行计算。下载源码后还可以继续用代码编辑。
+
+```sh
+python3 -m zestsdk design examples/rehearsal.json rehearsal.design.html
+```
 
 <a name="ai"></a>
 ## 和 AI 一起写插件

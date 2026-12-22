@@ -1,0 +1,34 @@
+"""Produce an offline source editor from a validated declaration, never plugin code."""
+from importlib.resources import files
+
+from .contract import build, canonical, key, Invalid
+from .modules import tools
+
+
+def html(source, dependencies=None):
+    package = build(source)
+    name = key(source["manifest"])
+    if source["manifest"]["publisherId"] == "zestlab":
+        raise Invalid("RESERVED", "manifest.publisherId", "请先用 init 创建个人副本")
+    linked = tools(name, {**(dependencies or {}), name: package})
+    data = canonical({"source": source, "tools": linked}).decode()
+    for char in "<>&":
+        data = data.replace(char, "\\u%04x" % ord(char))
+    assets = files(__package__)
+
+    def module(file):
+        text = assets.joinpath(file).read_text("utf-8")
+        return "\n".join(line for line in text.splitlines() if not line.startswith("import "))
+
+    js = "\n".join(module(x) for x in ("render.js", "surface.js", "designer.js"))
+    css = assets.joinpath("designer.css").read_text("utf-8")
+    return """<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ZestSDK · 插件设计器</title>
+<style>body{margin:0;background:#101116}body>main{height:100dvh}""" + css + """</style>
+<main></main><script type="module">
+""" + js + """
+const data=JSON.parse(""" + canonical(data).decode() + """)
+design(document.querySelector("main"),data.source,data.tools)
+</script></html>"""

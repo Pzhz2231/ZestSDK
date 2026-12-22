@@ -1,12 +1,13 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.4.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.5.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>Build plugins for ZestLab, the interactive show authoring workstation.</strong></p>
   <p>
     <a href="#quickstart">Quick start</a> ·
+    <a href="docs/designer.en.md">Visual editor</a> ·
     <a href="#ai">Build with AI</a> ·
     <a href="#examples">Examples</a> ·
     <a href="docs/modules.en.md">API</a> ·
@@ -17,6 +18,12 @@
 </div>
 
 Design captions, visualize public poll results, propose a sequence of scenes, or check a scene before rehearsal. Each plugin is a JSON document. Create, preview, check, and package it locally with **Python 3.10+** and a browser. No account, API key, or third-party dependency is required.
+
+**Prefer a visual editor?** [Drag layers, preview vote totals or add a calculation](docs/designer.en.md). Download editable JSON and continue in your code editor.
+
+```sh
+python3 -m zestsdk design examples/rehearsal.json rehearsal.design.html
+```
 
 <a name="ai"></a>
 ## Build with an AI assistant

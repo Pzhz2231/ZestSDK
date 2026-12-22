@@ -7,7 +7,8 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parent
 FILES = ("__init__.py", "__main__.py", "contract.py", "author.py", "modules.py",
-         "scaffold.py", "kit.py", "preview.py", "preview.html", "surface.js", "render.js")
+         "scaffold.py", "kit.py", "preview.py", "preview.html", "surface.js", "render.js",
+         "designer.py", "designer.js", "designer.css")
 RECIPES = ("caption", "echo", "inspect", "sequence")
 
 

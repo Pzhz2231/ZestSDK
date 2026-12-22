@@ -101,10 +101,15 @@ def main():
     init.add_argument("output", type=Path)
     init.add_argument("--author", required=True)
     init.add_argument("--id", required=True)
-    for name in ("check", "pack", "preview"):
-        parser = sub.add_parser(name)
+    for name, description in {
+        "check": "Check one source or plugin package",
+        "pack": "Write a new .zplug from a declaration",
+        "preview": "Render a standalone HTML preview",
+        "design": "Generate an offline visual editor with editable JSON export",
+    }.items():
+        parser = sub.add_parser(name, help=description)
         parser.add_argument("input", type=Path)
-        if name=="preview":
+        if name in ("preview", "design"):
             parser.add_argument("--plugin", help="Select a plugin from a .zkit input")
             parser.add_argument("--with", dest="deps", type=Path, action="append", default=[], help="Local dependency package")
         if name != "check":
@@ -164,10 +169,11 @@ def main():
         elif args.command == "lock":
             items = inventory(args.packages)
             print(json.dumps(resolve(items, items), indent=2, ensure_ascii=False))
-        elif args.command == "preview" and args.input.suffix.lower() == ".zkit":
-            from .preview import html
+        elif args.command in ("preview", "design") and args.input.suffix.lower() == ".zkit":
+            from . import preview, designer
+            html = designer.html if args.command == "design" else preview.html
             if args.deps:
-                cli.error("Preview uses the exact dependencies inside the .zkit")
+                cli.error("Use the exact dependencies inside the .zkit")
             kit = read_kit(args.input)
             packet = selected(kit, args.plugin)
             name = verify(packet)
@@ -181,8 +187,9 @@ def main():
             print("OK", verify(packet), src["manifest"]["version"], packet["sha256"])
             if args.command == "pack":
                 write(args.output, canonical(packet) + b"\n")
-            elif args.command == "preview":
-                from .preview import html
+            elif args.command in ("preview", "design"):
+                from . import preview, designer
+                html = designer.html if args.command == "design" else preview.html
                 deps = inventory(args.deps, exclude=verify(packet))
                 write(args.output, html(src, deps).encode())
     except (Invalid, OSError) as error:
