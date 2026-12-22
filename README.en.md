@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.7.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.8.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>Build plugins for ZestLab, the interactive show authoring workstation.</strong></p>
@@ -78,6 +78,13 @@ python3 -m zestsdk design duo.json duo.design.html --with tempo.zplug
 ```
 
 Switch between the two contributions in the designer. The [composition guide](docs/compose.en.md) also covers calling functions in your own draft.
+
+**Want another author to reuse your formula?** [Extract a typed API from a result row](docs/reuse.en.md). The example turns the over-budget calculation into `demo/rehearsal#overrun` for another plugin to call.
+
+```sh
+python3 -m zestsdk expose examples/rehearsal.json
+python3 -m zestsdk expose examples/rehearsal.json shared.json --entry budget --row 2 --as overrun
+```
 
 ### Hand off a plugin with its dependencies
 

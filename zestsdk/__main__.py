@@ -8,6 +8,7 @@ from pathlib import Path
 from .contract import MAX_BYTES, Invalid, build, canonical, parse, resolve, validate, verify
 from .scaffold import catalog, scaffold
 from .composition import extend, interfaces
+from .reuse import expose, results
 from .revisions import compare, revise
 from .kit import MAX_KIT_BYTES, make_kit, parse_kit, report
 
@@ -126,6 +127,15 @@ def main():
     add.add_argument("--using", required=True, help="Native port or publisher/plugin#name")
     add.add_argument("--title", help="Title in the host")
     add.add_argument("--with", dest="deps", type=Path, action="append", default=[], help="Dependency package or kit")
+    give = sub.add_parser("expose", help="List panel rows or extract one reusable calculation or scene slot")
+    give.add_argument("input", type=Path)
+    give.add_argument("output", nargs="?", type=Path, help="A new draft file. Omit to list candidates")
+    give.add_argument("--entry", help="Existing contribution ID")
+    give.add_argument("--row", type=int, help="Result row within the contribution, starting at 1")
+    give.add_argument("--as", dest="name", help="New public function or slot ID")
+    give.add_argument("--title", help="Optional title for a scene slot")
+    give.add_argument("--with", dest="deps", type=Path, action="append", default=[], help="Dependency package or kit")
+    give.add_argument("--json", action="store_true", help="List machine-readable rows")
     init = sub.add_parser("init", help="Create a new editable manifest and recipe")
     init.add_argument("example", choices=EXAMPLES)
     init.add_argument("output", type=Path)
@@ -209,6 +219,31 @@ def main():
                 print(json.dumps(api, ensure_ascii=False, indent=2))
             else:
                 list_api(api)
+        elif args.command == "expose":
+            src, deps = source(args.input), inventory(args.deps)
+            if args.output is None:
+                if any(v is not None for v in (args.entry,args.row,args.name,args.title)):
+                    cli.error("Choose a new output path before specifying --entry, --row or --as")
+                rows = results(src,deps)
+                if args.json:
+                    print(json.dumps(rows,ensure_ascii=False,indent=2))
+                else:
+                    if not rows:
+                        print("No result rows in this draft.")
+                    for row in rows:
+                        label = row["entry"]+" / "+str(row["row"])+" · "+row["label"]
+                        if "blocked" in row:
+                            print(label,"·",row["blocked"])
+                        else:
+                            inputs = ", ".join(v["id"]+" "+v["type"] for v in row["inputs"])
+                            print(label,"·",row["kind"],"("+inputs+") -> "+row["returns"])
+            else:
+                if args.json or not args.entry or args.row is None or not args.name:
+                    cli.error("Use --entry ID --row N --as NAME for a new draft. Omit --json")
+                draft = expose(src,args.entry,args.row,args.name,deps,title=args.title)
+                output = (json.dumps(draft,ensure_ascii=False,indent=2)+"\n").encode()
+                write(args.output, output if len(output)<=MAX_BYTES else canonical(draft)+b"\n")
+                print("Draft only ·",validate(draft)+"#"+args.name,"· original tools unchanged")
         elif args.command == "add":
             src = source(args.input)
             draft = extend(src, args.entry, args.using, inventory(args.deps), title=args.title)

@@ -4,10 +4,11 @@ from .contract import HOST, FORMAT, Invalid, build, canonical, parse, resolve, v
 
 from .author import Plugin
 from .revisions import compare, revise
+from .reuse import expose, results
 from .composition import extend, interfaces
 from .kit import make_kit, parse_kit
 from .modules import tools
 from .scaffold import catalog, scaffold
 
-__all__ = ["extend", "interfaces", "revise", "compare", "make_kit", "parse_kit", "Plugin", "tools", "catalog", "scaffold", "HOST", "FORMAT", "Invalid", "build", "canonical", "parse", "resolve", "validate", "verify"]
-__version__ = "0.7.0"
+__all__ = ["expose", "results", "extend", "interfaces", "revise", "compare", "make_kit", "parse_kit", "Plugin", "tools", "catalog", "scaffold", "HOST", "FORMAT", "Invalid", "build", "canonical", "parse", "resolve", "validate", "verify"]
+__version__ = "0.8.0"

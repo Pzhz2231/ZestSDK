@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.7.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.8.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>为 ZestLab 开发互动演出插件</strong></p>
@@ -80,6 +80,13 @@ python3 -m zestsdk design duo.json duo.design.html --with tempo.zplug
 ```
 
 在设计器里切换两项功能，修改其中一项时保留另一项。[组合功能指南](docs/compose.md)还演示了如何调用自己刚写的函数。
+
+**想让别人复用你的算法？**　[把一行结果提取为接口](docs/reuse.md)。比如将「超出预算」变成 `demo/rehearsal#overrun`，另一位编导就能在自己的工具里直接引用它。
+
+```sh
+python3 -m zestsdk expose examples/rehearsal.json
+python3 -m zestsdk expose examples/rehearsal.json shared.json --entry budget --row 2 --as overrun
+```
 
 ### 把插件和依赖一起交给别人
 
