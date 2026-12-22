@@ -260,6 +260,11 @@ def size(tree):
     return count
 
 def compile_module(src, catalog=None, host=HOST):
+    return _compile_with_cost(src, catalog, host)[0]
+
+
+def _compile_with_cost(src, catalog, host=HOST):
+    """Use the same expression budget when reopening a draft for composition."""
     fields(src,"manifest provides slots contributes","$")
     m=src["manifest"]
     fields(m,"schemaVersion publisherId pluginId version name summary requiredCapabilities "
@@ -288,6 +293,7 @@ def compile_module(src, catalog=None, host=HOST):
             "manifest.requiredCapabilities","请逐项核对最小能力集 "+", ".join(caps(src)),"GRANT")
     require(len(canonical(src))<=MAX_BYTES-192,"$","包体超限","BUDGET")
     compiler=Compiler(catalog)
+    initial=compiler.remaining
     names=set()
     def claim(label):
         slug(label,"id")
@@ -337,7 +343,7 @@ def compile_module(src, catalog=None, host=HOST):
             require(type(item["via"]) is str,"via","请选择入口")
         tools.append(compiler.surface(item,src))
     require(len(canonical(tools))<=98304,"contributes","编译后内容超过预算","BUDGET")
-    return tools
+    return tools, initial-compiler.remaining
 
 
 def tools(name, inventory):

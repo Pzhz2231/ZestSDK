@@ -45,6 +45,16 @@ Report observed results separately from manual steps still needed.
 Use synthetic inputs only. Do not install, upload or control a show.
 ```
 
+### Keep editing the assistant’s draft
+
+With ZestSDK 0.10.0 or later, run the following command at the repository root. Use the actual filename if your assistant chose a different one.
+
+```sh
+python3 -m zestsdk workbench review.html --draft rehearsal.json
+```
+
+Open `review.html` in a browser. Click a tool in the sidebar to inspect it, or choose `minutes` under **本稿提供的接口** to use the same function with separate defaults. Follow the [worked example](workbench.en.md#resume). The HTML embeds your source, so keep it as private as the original.
+
 ## Pick your assistant
 
 <a name="codex"></a>

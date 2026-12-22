@@ -49,6 +49,14 @@
 .wbTileTitle i{margin-left:auto;border:1px solid #3b4658;border-radius:50%;width:22px;height:22px;flex:none;text-align:center;font:18px/19px system-ui;color:var(--muted)}
 .wbTileTitle svg{color:var(--blue);width:20px;height:20px}
 .wb [data-pool=local] .wbTileTitle svg{color:#c2aaff}
+.wb [data-pool=own] .wbTileTitle svg,.wb .wbDelta{color:var(--mint)}
+.wb [data-pool=own] .wbTile:only-child{grid-column:1/-1}
+.wb .wbTile .wbSignature{margin:8px 0 0;color:var(--faint)}
+.wb .wbSelected li button.wbEdit{width:auto;min-width:0;height:auto;color:inherit;text-align:left;font:inherit;padding:1px 4px;margin-left:-4px;overflow-wrap:anywhere}
+.wb .wbEdit:not(:disabled):hover span{color:var(--mint)}
+.wb .wbEdit span:after{content:' ↗';font-size:12px;color:var(--blue)}
+.wb .wbOriginal small{flex:none;font-size:11px;letter-spacing:.04em;padding:2px 6px;border:1px solid #394557;border-radius:5px}
+.wb input[readonly]{color:var(--muted);border-color:var(--line);background:#151a22}
 .wb .wbTile[aria-pressed=true]{border-color:#60caa8;background:linear-gradient(130deg,#1c3535,#172726)}
 .wb .wbTile[aria-pressed=true] :is(code,.wbTileTitle svg){color:var(--mint)}
 .wb .wbTile[aria-pressed=true] i{font-size:14px;background:var(--mint);color:#0c2823;border-color:transparent}

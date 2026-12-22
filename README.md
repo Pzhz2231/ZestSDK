@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.9.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.10.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>为 ZestLab 开发互动演出插件</strong></p>
@@ -26,6 +26,8 @@
 ```sh
 python3 -m zestsdk workbench start.html
 ```
+
+**手里已有插件？**　用 `python3 -m zestsdk workbench edit.html --draft examples/rehearsal.json` [接着改走台计算器](docs/workbench.md#resume)。换成自己的 JSON 或 `.zplug`，可以继续编辑原功能，也能在本稿中复用自定义接口。
 
 <a name="ai"></a>
 ## 和 AI 一起写插件

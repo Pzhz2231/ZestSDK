@@ -9,7 +9,7 @@ import unittest
 
 from bundle import bundle
 from examples.workshop import tempo, setlist
-from zestsdk import build, canonical, Invalid, make_kit, scaffold, tools
+from zestsdk import build, canonical, extend, Invalid, make_kit, Plugin, scaffold, tools
 from zestsdk.modules import PORTS
 from zestsdk.workbench import html, prepare
 
@@ -57,6 +57,75 @@ class Workbench(unittest.TestCase):
         self.assertEqual(page.count("<script"), 1)
         self.assertNotIn("¤{", page)
         self.assertNotIn("__ZESTMARK__", page)
+
+    def test_resume_own_interfaces_preserves_author_source(self):
+        src = tempo().source()
+        before = deepcopy(src)
+        data = prepare(draft=src)
+        self.assertEqual(data["base"]["source"], before)
+        self.assertEqual(data["base"]["tools"], [])
+        self.assertGreater(data["base"]["cost"], 0)
+        own = {row["key"]:row for row in data["rows"] if row.get("own")}
+        self.assertEqual(set(own), {"workshop/tempo#beats","workshop/tempo#timing"})
+        for name, row in own.items():
+            self.assertEqual(row["dependencies"], {})
+            expected = extend(src,"main",name,title=row["entry"]["title"])
+            self.assertEqual(row["entry"], expected["contributes"][0])
+            self.assertEqual(row["tool"], tools("workshop/tempo",{"workshop/tempo":build(expected)})[0])
+        data["base"]["source"]["manifest"]["name"] = "另一稿"
+        self.assertEqual(src, before)
+
+    def test_existing_range_and_external_compatibility(self):
+        src = setlist().source()
+        provider = tempo().source()
+        provider["manifest"]["version"] = "1.1.2"
+        inv = {"workshop/tempo":build(provider)}
+        before = deepcopy((src,inv))
+        data = prepare(inv,draft=src)
+        self.assertEqual(data["base"]["blocked"], ["workshop/tempo"])
+        self.assertEqual(len(data["base"]["tools"]),6)
+        row = next(row for row in data["rows"] if row["key"]=="workshop/tempo#beats")
+        self.assertEqual(row["dependencies"],{"workshop/tempo":["1.0.0","2.0.0"]})
+        self.assertEqual(row["version"],"1.1.2")
+        self.assertEqual((src,inv),before)
+        with self.assertRaisesRegex(Invalid,"MISSING"):
+            prepare(draft=src)
+        src["manifest"]["offlinePolicy"] = "required"
+        with self.assertRaisesRegex(Invalid,"OFFLINE"):
+            prepare(inv,draft=src)
+
+    def test_draft_conflict_and_reverse_dependency(self):
+        src = tempo().source()
+        wrapper = Plugin("sample/wrapper","1.0.0","Wrapper","Depends on the draft")
+        wrapper.requires("workshop/tempo","1.0.0","2.0.0")
+        wrapper.provide("quick",{}, "number",["call","workshop/tempo#beats",48,100])
+        items = {"sample/wrapper":build(wrapper.source()),"workshop/tempo":build(src)}
+        data = prepare(items,draft=src)
+        cyclic = [row["key"] for row in data["rows"] if row.get("cycle")]
+        self.assertEqual(cyclic, ["sample/wrapper#quick"])
+        src = deepcopy(src)
+        src["manifest"]["version"] = "1.0.1"
+        with self.assertRaisesRegex(Invalid,"DUPLICATE"):
+            prepare(items,draft=src)
+
+    def test_open_saved_source_and_package_with_portable_cli(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            (base / "sdk.pyz").write_bytes(bundle())
+            (base / "原稿.json").write_bytes(canonical(setlist().source()))
+            setlist().write(base/"saved.zplug")
+            tempo().write(base/"tempo.zplug")
+            def resume(name, output, *args):
+                return subprocess.run([sys.executable,"-I","sdk.pyz","workbench",output,
+                                       "--draft",name,*args],cwd=base,capture_output=True)
+            self.assertIn(b"MISSING", resume("原稿.json", "missing.html").stderr)
+            self.assertFalse((base/"missing.html").exists())
+            for source, page in [("原稿.json","from-json.html"),("saved.zplug","from-pack.html")]:
+                before = (base/source).read_bytes()
+                result = resume(source,page,"--with","tempo.zplug")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual((base/source).read_bytes(),before)
+            self.assertEqual((base/"from-json.html").read_bytes(),(base/"from-pack.html").read_bytes())
 
     def test_fresh_bundle_and_kit(self):
         with tempfile.TemporaryDirectory() as folder:

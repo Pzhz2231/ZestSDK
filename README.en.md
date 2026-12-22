@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.9.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.10.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>Build plugins for ZestLab, the interactive show authoring workstation.</strong></p>
@@ -24,6 +24,8 @@ Design captions, visualize public poll results, propose a sequence of scenes, or
 ```sh
 python3 -m zestsdk workbench start.html
 ```
+
+**Already have a plugin?** Run `python3 -m zestsdk workbench edit.html --draft examples/rehearsal.json` to [extend the rehearsal calculator](docs/workbench.en.md#resume). Substitute your own JSON or `.zplug` to edit existing tools and use your own functions and slots.
 
 <a name="ai"></a>
 ## Build with an AI assistant

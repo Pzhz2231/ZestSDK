@@ -63,7 +63,8 @@ const references=(val,id)=>val==='$field.'+id||!!(val&&typeof val==='object'&&Ob
 // Return source and a separate preview copy. Registering a plugin is outside the editor.
 export function design(host,source,tools=[],actions={}){
  const start=clone({src:source,linked:tools}),original=encoded(source)
- let doc=clone(start),tool=0,index=0,section='设计',compare=false,drag=null,busy=false
+ const initial=Number.isInteger(actions.startAt)&&source.contributes?.[actions.startAt]?actions.startAt:0
+ let doc=clone(start),tool=initial,index=0,section='设计',compare=false,drag=null,busy=false
  let err='',ticket='',lastWrite=original,position=0.58,focusVote=0,overview=false
  let counts=[12,27,8,16],scene={...inputs},copy='夜色将至，灯光沿着海岸亮起。',background='coast'
  const past=[],future=[]

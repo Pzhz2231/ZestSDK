@@ -43,6 +43,16 @@ python3 -m zestsdk catalog
 只用合成数据，不安装、不上传、不控制演出。若文件已存在，请改用新文件名。
 ```
 
+### 拿到 AI 草稿后，自己继续改
+
+使用 ZestSDK 0.10.0 或更新版本。在仓库根目录运行以下命令。若助手使用了别的文件名，请换成实际路径。
+
+```sh
+python3 -m zestsdk workbench review.html --draft rehearsal.json
+```
+
+在浏览器打开 `review.html`。点右侧功能查看默认值，点「本稿提供的接口」里的 `minutes` 可加第二种算法用法。原稿和新用法可以分别改参数。详见[续改示例](workbench.md#resume)。这个 HTML 带有完整原稿，请按原稿的可见范围保管。
+
 <a name="tools"></a>
 ## 选你正在用的工具
 

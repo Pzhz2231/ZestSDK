@@ -117,6 +117,7 @@ def main():
     ls.add_argument("--json", action="store_true", help="Print machine-readable signatures")
     bench = sub.add_parser("workbench", help="Create an offline visual starter with local plugin interfaces")
     bench.add_argument("output", type=Path, help="A new .html file")
+    bench.add_argument("--draft", type=Path, help="Continue a local v2 JSON or .zplug without overwriting it")
     bench.add_argument("--with", dest="deps", type=Path, action="append", default=[], help="Local plugin package or kit")
     new = sub.add_parser("new", help="Create an editable v2 module from an interface signature")
     new.add_argument("id", help="publisher/plugin")
@@ -187,7 +188,8 @@ def main():
             from . import workbench
             if args.output.suffix.lower() != ".html":
                 cli.error("Choose a new .html output path")
-            write(args.output, workbench.html(inventory(args.deps)).encode())
+            draft = source(args.draft) if args.draft else None
+            write(args.output, workbench.html(inventory(args.deps), draft=draft).encode())
         elif args.command == "revise":
             draft = revise(source(args.input), args.version)
             output = (json.dumps(draft, ensure_ascii=False, indent=2) + "\n").encode()

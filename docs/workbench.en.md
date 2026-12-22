@@ -1,4 +1,4 @@
-# Build a plugin from a blank workbench
+# Start or extend a plugin in the workbench
 
 [ZestSDK](../README.en.md) / [Visual editor](designer.en.md) / [Compose](compose.en.md) / [简体中文](workbench.md)
 
@@ -26,6 +26,28 @@ python3 -m zestsdk design tide-0.1.0.json tide.design.html
 
 The last command reopens a saved draft in a new editor. Use [`add`](compose.en.md) to append tools to existing sources and [`revise` and `diff`](revisions.en.md) to review a release.
 
+<a name="resume"></a>
+## Resume an existing source
+
+Open your own v2 JSON or verified `.zplug` with `--draft`. This also works with an assistant's draft. Only reuse an author ID and license when you have permission to do so. Start with the bundled rehearsal calculator.
+
+```sh
+python3 -m zestsdk workbench edit.html --draft examples/rehearsal.json
+```
+
+1. Open `edit.html`. Click **走台计算器** in the sidebar. Three 8-minute passes with 2-minute gaps take 28 minutes. Close the editor.
+2. Choose `minutes` under **本稿提供的接口**, open **进入设计器** and switch to the new `minutes` tool on the left. Under **参数**, set the defaults for `passes`, `duration` and `gap` to 4, 8 and 2. The result is 38 minutes. Switch to the original calculator to see 28. The two tools share one function and keep separate parameters.
+3. Choose **带回声明** and **另存 JSON 草稿**. Move the downloaded file into the repository root. In the new `again.html`, select either existing tool directly from the sidebar.
+
+```sh
+python3 -m zestsdk check rehearsal-0.1.0.draft.json
+python3 -m zestsdk workbench again.html --draft rehearsal-0.1.0.draft.json
+```
+
+Original tools retain their order and IDs. The × removes only an item added in this session. Your own functions and slots need no self-dependency. Supply other local packages with `--with`. After building the workshop examples below, run `python3 -m zestsdk workbench setlist.html --draft setlist.zplug --with tempo.zplug` to reopen all six tools. If a dependency is missing or a kit contains another revision of your draft, check the indicated package.
+
+Review new capabilities under **声明与依赖**. The workbench keeps the license, host range and dependency bounds, and leaves version changes up to you. Run `check` and `lock` on the result. Check [compatibility](revisions.en.md) and redistribution rights before sharing. Use `design` for v1 recipes.
+
 ## Build on another developer’s work
 
 Skip the first line if you already have the example packages. You can also supply a [`.zkit`](kits.en.md) or repeat `--with` for individual packages and dependencies.
@@ -45,7 +67,7 @@ python3 -m zestsdk design metronome.zplug edit.html --with tempo.zplug
 
 ## Before handoff
 
-- The workbench offers eight native entry points plus interfaces supplied locally. Each entry can be selected once per new draft, up to 12 tools. [Expose your own results as interfaces](reuse.en.md) to extend the catalog.
-- `--with` embeds names, sample outputs and expanded expressions in the HTML. Check redistribution rights before sharing. New drafts default to `LicenseRef-Private`. The SDK license does not change your plugin’s license.
+- The workbench offers eight native entry points, interfaces from your draft and those supplied locally. Each entry can be added once per session, up to 12 tools including the originals. [Expose your own results as interfaces](reuse.en.md) to extend the catalog.
+- `--draft` embeds your full source in the HTML. `--with` embeds names, sample outputs and expanded expressions in the HTML. Check redistribution rights before sharing. New drafts default to `LicenseRef-Private`. The SDK license does not change your plugin’s license.
 - Download your work before reloading or closing the page. Preview runs in memory and installs nothing. Keep editing-only dependencies separate from show layers.
 - `check` and `pack` validate individual declarations. Run `lock` with all dependencies to verify the complete graph. The host still requires review, activation, binding and show authorization.
