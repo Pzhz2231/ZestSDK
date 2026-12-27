@@ -1,0 +1,39 @@
+{
+  "manifest": {
+    "schemaVersion": 1,
+    "publisherId": "zestlab",
+    "pluginId": "audience",
+    "version": "1.0.0",
+    "name": "归港 · 观众入场页",
+    "summary": "演出前邀请观众选一束光，谢幕时显示归港寄语。",
+    "extensionPoint": "audience.page",
+    "requiredCapabilities": ["audience.page.propose"],
+    "hostApiRange": ["1.1.0", "2.0.0"],
+    "dependencies": {},
+    "offlinePolicy": "edit-only",
+    "license": "Apache-2.0"
+  },
+  "recipe": {
+    "page": {
+      "title": "归港",
+      "welcome": "灯塔还是渔火？请为小船选一束光。",
+      "farewell": "船已到岸。谢谢你照亮归途。",
+      "poster": "tide",
+      "background": "#0F2744",
+      "accent": "#A5E8EF",
+      "ink": "#FAFCFF",
+      "font": "sans",
+      "motion": "still",
+      "layout": "left",
+      "widgets": [
+        {
+          "kind": "stamp",
+          "phase": "end",
+          "title": "靠岸纪念章",
+          "items": ["夜航", "掌灯", "靠岸"],
+          "color": "#F8D499"
+        }
+      ]
+    }
+  }
+}

@@ -1,13 +1,15 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.10.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.11.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>为 ZestLab 开发互动演出插件</strong></p>
   <p>
     <a href="#quickstart">快速开始</a> ·
     <a href="docs/workbench.md">插件工作台</a> ·
+    <a href="docs/audience.md">观众页</a> ·
+    <a href="https://github.com/Pzhz2231/ZestLab-Open">开源引擎</a> ·
     <a href="#ai">AI 辅助开发</a> ·
     <a href="#examples">示例库</a> ·
     <a href="docs/modules.md">接口文档</a> ·
@@ -20,6 +22,8 @@
 **ZestLab** 是一款专业智能演出工作台。用 ZestSDK，你可以为一场演出设计字幕、把观众投票变成可视化反馈，或把常用的编排和检查规则交给其他创作者复用。
 
 插件由一份 JSON 描述。你可以在本机完成创作、预览、校验和打包。只需 Python 3.10+ 和浏览器，无需账号、密钥或第三方依赖。
+
+**为《归港》做一张观众页。**　[ZestLab Open](https://github.com/Pzhz2231/ZestLab-Open) 公开了手动编排、预演、现场调度和观众互动引擎。用 [ZestSDK 0.11 的观众页示例](docs/audience.md)修改开场邀请与谢幕寄语，再将打包的插件带入这场离线预演。
 
 **想直接动手？**　在仓库根目录运行下面的命令，打开生成的 `start.html`。从[离线工作台](docs/workbench.md)选「主画面图层」和「投票图层」，再进入[设计器](docs/designer.md)排版。也可以把别人的计算函数和场次接口组合成自己的工具。
 
@@ -132,6 +136,8 @@ python3 -m zestsdk check tide.zplug
 <a name="examples"></a>
 ## 从示例开始创作
 
+[观众入场页](zestsdk/examples/audience.json) · `audience` · [创建、预览和接入《归港》](docs/audience.md)
+
 点击示意图查看可编辑的源文件。把上面 `init caption` 中的 `caption` 换成任何一个示例名，就能创建自己的版本。
 
 <table>
@@ -215,6 +221,6 @@ GitHub 讨论公开可见。请在报名页填写联系方式，妥善保管私�
 
 ## 许可
 
-本仓库的 SDK、文档和内置示例采用 [Apache-2.0](LICENSE)。ZestLab 主程序另行提供。品牌名称与标志不随此许可授予商标使用权。
+本仓库的 SDK、文档和内置示例采用 [Apache-2.0](LICENSE)。[ZestLab Open 引擎](https://github.com/Pzhz2231/ZestLab-Open/blob/main/LICENSE) 单独采用 AGPL-3.0-only，完整 ZestLab 工作台另行提供。品牌名称与标志不随此许可授予商标使用权。
 
 `new` 和 `init` 新建的插件默认标为 `LicenseRef-Private`。你可以自行选择作品的许可，分发前请核对所用内容的权利与署名要求。

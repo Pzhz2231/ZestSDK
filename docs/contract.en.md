@@ -12,7 +12,7 @@ Use UTF-8 JSON with exactly two root fields, `manifest` and `recipe`. Do not add
 | `publisherId` and `pluginId` | 1–32 characters each, starting with a lowercase ASCII letter. Further characters may include lowercase letters, digits, and hyphens. The full ID is `publisherId/pluginId`. The host reserves `zestlab` for its bundled examples. |
 | `version` | Three dot-separated integers. Each has at most five digits and no leading zeros. Keep published versions immutable. |
 | `name` and `summary` | 1–44 and 1–160 characters, respectively |
-| `extensionPoint` | Exactly one of the four values below |
+| `extensionPoint` | Exactly one of the five values below |
 | `requiredCapabilities` | Exactly the corresponding list of capabilities |
 | `hostApiRange` | Two versions. The lower bound is inclusive and the upper bound exclusive. The current host API is `1.1.0`. |
 | `offlinePolicy` | `required` for a show extension, `edit-only` for an authoring tool |
@@ -23,12 +23,15 @@ Use UTF-8 JSON with exactly two root fields, `manifest` and `recipe`. Do not add
 
 | Extension point | Capabilities | Policy |
 |---|---|---|
+| `audience.page` | `audience.page.propose` | `edit-only` |
 | `visual.caption` | `caption.read`, `layout.propose` | `required` |
 | `interaction.aggregate` | `aggregate.read`, `visual.propose` | `required` |
 | `agent.dependencies` | `dependency.status.read` | `edit-only` |
 | `score.arrangement` | `arrangement.propose` | `edit-only` |
 
 ## Recipes
+
+- [Audience page](audience.en.md) contains only `page`, with welcome and farewell text, colors, optional artwork layers and widgets. Dependencies must be empty. The host must support this extension point.
 
 - [Caption](../zestsdk/examples/caption.json) uses `style` (ribbon, frame, line), `position` (top, middle, bottom), and `size` (22–68 on a 1280 × 720 canvas). `ink`, `accent`, and `backdrop` are `#RRGGBB` colors. The creator supplies the text in the host.
 - [Echo](../zestsdk/examples/echo.json) uses `style` (bars, dots, rings), `colors` (2–12 colors), and a boolean `showValues`. Each group corresponds to one public option. The host supplies visible counts and clears the layer on withdrawal. No access to individual choices or branching controls.

@@ -1,6 +1,6 @@
 # 插件格式 v1
 
-源文件只含 manifest 和 recipe 两个对象，示例以仓库内的四份 JSON 为准。使用 UTF-8，无注释、重复键或小数，整个包最多 64 KiB。字符串使用可见字符，不含首尾空格。错误提示包含类别和字段位置。
+源文件只含 manifest 和 recipe 两个对象，示例见[五份内置 JSON](../zestsdk/examples)。使用 UTF-8，无注释、重复键或小数，整个包最多 64 KiB。字符串使用可见字符，不含首尾空格。错误提示包含类别和字段位置。
 
 ## 清单
 
@@ -19,12 +19,15 @@
 
 | 扩展点 | 必需能力 | 生命周期 |
 |---|---|---|
+| audience.page | audience.page.propose | edit-only |
 | visual.caption | caption.read, layout.propose | required |
 | interaction.aggregate | aggregate.read, visual.propose | required |
 | score.arrangement | arrangement.propose | edit-only |
 | agent.dependencies | dependency.status.read | edit-only |
 
 ## 配方
+
+- [观众页](audience.md) 只含 `page`，包含候场及谢幕文字、配色和可选图层或挂件。依赖必须为空。仅在支持该扩展点的宿主中应用。
 
 - [字幕](../zestsdk/examples/caption.json) 的 style 为 ribbon、frame 或 line。position 为 top、middle 或 bottom。size 为基于 1280 × 720 的整数 22–68。ink、accent、backdrop 为 #RRGGBB。字幕正文由宿主的使用者逐场指定。
 - [分组回声](../zestsdk/examples/echo.json) 的 style 为 rings、bars 或 dots。colors 为 2–12 个 #RRGGBB。showValues 为布尔值。每组对应一个公开选项，宿主提供可见的非负整数数组。缺失或撤下时不显示。插件不能读取个人选择、控制计票或决定分支。
