@@ -10,6 +10,8 @@ def html(source, dependencies=None):
     name = key(source["manifest"])
     if source["manifest"]["publisherId"] == "zestlab":
         raise Invalid("RESERVED", "manifest.publisherId", "请先用 init 创建个人副本")
+    if source["manifest"].get("extensionPoint") == "audience.page":
+        raise Invalid("FORMAT", "manifest.extensionPoint", "请编辑观众页 JSON，再用 preview 查看效果")
     linked = tools(name, {**(dependencies or {}), name: package})
     return _page({"source": source, "tools": linked})
 

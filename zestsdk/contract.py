@@ -9,6 +9,7 @@ HOST = "1.1.0"
 FORMAT = "zest.plugin/1"
 MAX_BYTES = 65536
 POINTS = {
+    "audience.page": ("edit-only", ["audience.page.propose"]),
     "score.arrangement": ("edit-only", ["arrangement.propose"]),
     "interaction.aggregate": ("required", ["aggregate.read", "visual.propose"]),
     "visual.caption": ("required", ["caption.read", "layout.propose"]),
@@ -118,7 +119,11 @@ def recipe(point, body):
     def choices(v, options, path):
         require(v in options, path, "可选 " + " / ".join(options))
 
-    if point == "visual.caption":
+    if point == "audience.page":
+        from .audience import audience_page
+        fields(body, "page", "recipe")
+        audience_page(body["page"], "recipe.page")
+    elif point == "visual.caption":
         fields(body, "style position size ink accent backdrop", "recipe")
         choices(body["style"], ("ribbon", "frame", "line"), "recipe.style")
         choices(body["position"], ("top", "middle", "bottom"), "recipe.position")
@@ -200,6 +205,11 @@ def validate(src, host=HOST):
         require(isinstance(name, str) and ID.fullmatch(name) and name != key(m),
                 "manifest.dependencies", "请使用其他插件的 publisher/plugin 标识")
         interval(bounds, "manifest.dependencies." + name)
+    if point == "audience.page":
+        from .audience import text
+        require(not deps, "manifest.dependencies", "观众页必须是独立插件")
+        text(m["name"], 44, "manifest.name")
+        text(m["summary"], 160, "manifest.summary")
     recipe(point, src["recipe"])
     try:
         require(len(canonical(src)) <= MAX_BYTES - 192, "$", "包体超限", "BUDGET")

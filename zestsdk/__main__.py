@@ -12,7 +12,7 @@ from .reuse import expose, results
 from .revisions import compare, revise
 from .kit import MAX_KIT_BYTES, make_kit, parse_kit, report
 
-EXAMPLES = ("caption", "echo", "inspect", "sequence")
+EXAMPLES = ("caption", "echo", "inspect", "sequence", "audience")
 
 
 def read(path):

@@ -49,7 +49,34 @@ q('#desc').textContent=m.summary
 const el=tag=>document.createElement(tag)
 const action=(name,fn)=>{const b=el('button');b.textContent=name;b.onclick=fn;q('footer').append(b)}
 const point=m.extensionPoint
-if(point==='visual.caption'||point==='interaction.aggregate'){
+if(point==='audience.page'){
+ const p=r.page,card=el('article'),status=el('small'),title=el('h2'),line=el('div'),widgets=el('div')
+ Object.assign(card.style,{background:p.background,color:p.ink,textAlign:p.layout,
+  fontFamily:{mono:'monospace',serif:'serif',sans:'system-ui'}[p.font],
+  maxWidth:'400px',margin:'20px auto',padding:'28px',borderRadius:'20px',overflowWrap:'anywhere'})
+ status.style.color=p.accent
+ title.textContent=p.title
+ card.append(status,title,line,widgets)
+ q('main').append(card)
+ const note=el('p')
+ note.textContent='文字与配色预览，挂件展示样例内容。舞台图层、动效与实际互动由宿主呈现。'
+ q('main').append(note)
+ const phases={wait:'候场',open:'互动中',result:'结果',end:'谢幕'}
+ function show(phase){
+  status.textContent=phases[phase]
+  line.textContent=phase==='end'?p.farewell:phase==='wait'?p.welcome:phase==='open'?'互动进行中':'结果已公布'
+  widgets.replaceChildren()
+  for(const widget of p.widgets||[]){
+   if(widget.phase!==phase)continue
+   const row=el('div')
+   row.style.marginTop='18px'
+   row.textContent=widget.title+' · '+widget.items.join(' / ')
+   widgets.append(row)
+  }
+ }
+ for(const [key,label] of Object.entries(phases))action(label,()=>show(key))
+ show('wait')
+}else if(point==='visual.caption'||point==='interaction.aggregate'){
  const c=el('canvas');c.width=1280;c.height=720;q('main').append(c)
  const g=c.getContext('2d')
  const reset=()=>g.clearRect(0,0,c.width,c.height)

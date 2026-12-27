@@ -13,7 +13,7 @@ def sample(name):
 
 class Contract(unittest.TestCase):
     def test_points(self):
-        for name in ("caption", "echo", "inspect", "sequence"):
+        for name in ("caption", "echo", "inspect", "sequence", "audience"):
             with self.subTest(name=name):
                 src = sample(name)
                 original = copy.deepcopy(src)

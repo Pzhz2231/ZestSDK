@@ -1,13 +1,15 @@
 <div align="center">
   <img src="docs/brand/banner.svg" alt="ZestSDK — ZestLab Developer Tools" width="100%">
   <br><br>
-  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.10.0"></a>
+  <a href="zestsdk/__init__.py"><img src="docs/brand/sdk.svg" width="97" alt="Developer preview 0.11.0"></a>
   <a href="#quickstart"><img src="docs/brand/python.svg" width="87" alt="Python 3.10+"></a>
   <a href="LICENSE"><img src="docs/brand/license.svg" width="117" alt="Apache-2.0"></a>
   <p><strong>Build plugins for ZestLab, the interactive show authoring workstation.</strong></p>
   <p>
     <a href="#quickstart">Quick start</a> ·
     <a href="docs/workbench.en.md">Workbench</a> ·
+    <a href="docs/audience.en.md">Audience pages</a> ·
+    <a href="https://github.com/Pzhz2231/ZestLab-Open">Open engine</a> ·
     <a href="#ai">Build with AI</a> ·
     <a href="#examples">Examples</a> ·
     <a href="docs/modules.en.md">API</a> ·
@@ -18,6 +20,8 @@
 </div>
 
 Design captions, visualize public poll results, propose a sequence of scenes, or check a scene before rehearsal. Each plugin is a JSON document. Create, preview, check, and package it locally with **Python 3.10+** and a browser. No account, API key, or third-party dependency is required.
+
+**Make a page for Harbor.** [ZestLab Open](https://github.com/Pzhz2231/ZestLab-Open) provides manual authoring, rehearsal, show control and audience interaction modules. Use the [ZestSDK 0.11 audience example](docs/audience.en.md) to change the welcome and farewell, then load the package into the offline rehearsal.
 
 **Start with a blank plugin.** Run this command in the repository root and open `start.html`. Choose the Program and vote layers in the [offline workbench](docs/workbench.en.md), then arrange them in the [visual editor](docs/designer.en.md). You can also build tools from other authors’ functions and scene interfaces.
 
@@ -130,6 +134,8 @@ Look for `OK demo/tide 0.1.0` followed by the content digest. Each command write
 <a name="examples"></a>
 ## Explore the examples
 
+[Audience page](zestsdk/examples/audience.json) · `audience` · [Create, preview and connect to Harbor](docs/audience.en.md)
+
 Select an illustration to open the source. Replace `caption` in `init caption` with the example name to make your own copy.
 
 <table>
@@ -213,6 +219,6 @@ Discussions are public. Enter contact details only on the application page. Keep
 
 ## License
 
-The SDK, documentation, and bundled examples in this repository use the [Apache License 2.0](LICENSE). ZestLab application software is distributed separately. No trademark rights to the brand or logo are granted.
+The SDK, documentation, and bundled examples in this repository use the [Apache License 2.0](LICENSE). [ZestLab Open](https://github.com/Pzhz2231/ZestLab-Open/blob/main/LICENSE) uses AGPL-3.0-only. The full workstation is distributed separately. No trademark rights to the brand or logo are granted.
 
 New plugins created by `new` and `init` start with `LicenseRef-Private`. Choose a suitable license for your own work and check attribution requirements before sharing.
